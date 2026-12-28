@@ -23,10 +23,10 @@ class El {
   dispatchEvent() {}
 }
 const ids = {};
-['chant-detail','chant-title','chant-status','chant-links','chant-view',
+['chant-status',
  'catalogSearch','catalogSection','catalogList','gbSearch','gbUsage','gbLoad',
- 'gbStatus','gbResults','liber-stats','syncStatus','hojeData','hojeOrdinario',
- 'hojeCredo','hojeConteudo','hojeImprimir'].forEach(id => { ids[id] = new El('div'); });
+ 'gbStatus','gbResults','liber-stats','syncStatus','hojeData','hojeTitulo',
+ 'hojeResumo','hojeAbrir'].forEach(id => { ids[id] = new El('div'); });
 ids.hojeData.value = '2026-12-28';
 
 global.document = {
@@ -36,7 +36,7 @@ global.document = {
   querySelectorAll: () => [],
 };
 global.window = global; global.addEventListener = () => {}; global.document.body = new El('body'); global.Event = class {};
-global.location = { hash: '#gregobase/1' };
+global.location = { hash: '#hoje/2026-12-28' };
 global.history = { replaceState: () => {} };
 global.Blob = class { constructor(parts) { this.parts = parts; } };
 global.URL = { createObjectURL: () => 'blob:fake' };
@@ -49,19 +49,6 @@ global.fetch = url => {
     json: () => Promise.resolve(JSON.parse(fs.readFileSync(file, 'utf8'))),
   });
 };
-let rendered = false;
-global.makeExsurgeChantContext = () => ({ width: 0 });
-global.exsurge = {
-  Gabc: { createMappingsFromSource: (c, g) => {
-    if (!g || g.length < 10) throw new Error('gabc vazio');
-    return [];
-  } },
-  ChantScore: class {
-    performLayout() {}
-    createSvgNode() { rendered = true; return new El('svg'); }
-  },
-};
-
 const vm = require('vm');
 vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'cantos-adicionais.js'), 'utf8'));
 vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'propersdata.js'), 'utf8'));
@@ -122,20 +109,16 @@ setTimeout(() => {
   assert(ids.catalogList.children.length === 23, 'catálogo renderiza 23 seções');
   assert(/Todos os cantos do GregoBase/.test(ids['liber-stats'].textContent),
     'estatísticas vêm do manifesto: ' + ids['liber-stats'].textContent);
-  assert(ids['chant-title'].textContent === 'Laudem Domini',
-    'hash #gregobase/1 abre o canto: ' + ids['chant-title'].textContent);
-  assert(rendered, 'partitura renderizou (exsurge stub)');
-  // folha do dia renderizada: seções de peça em sequência, não lista
-  const secoes = ids.hojeConteudo.children.filter(c => c.className === 'peca');
-  assert(secoes.length === 10, 'folha: 10 peças renderizadas em sequência, não lista');
-  assert(secoes.map(c => c.id).join(',') ===
-    'peca-introitus-0,peca-kyrie-1,peca-gloria-2,peca-graduale-3,peca-alleluia-4,' +
-    'peca-offertorium-5,peca-sanctus-6,peca-agnus-7,peca-communio-8,peca-ite-9',
-    'folha: peças na ordem de canto: ' + secoes.map(c => c.id).join(','));
-  assert(ids.hojeConteudo.children[0].textContent ===
-    '28 de dezembro — Santos Inocentes', 'folha: título em português na página');
-  const download = ids['chant-links'].children.find(c => c.download);
-  assert(download && download.download === '1.gabc', 'botão de download do .gabc presente');
+  // porta fina: hoje aponta para a Propers Tool do Chant Tools configurada
+  assert(ids.hojeTitulo.textContent === '28 de dezembro — Santos Inocentes',
+    'hoje: título em português na página');
+  assert(ids.hojeAbrir.href === 'propers.html#saint=Dec28#ordinary=15',
+    'hoje: link para a Propers Tool do dia: ' + ids.hojeAbrir.href);
+  assert(F.linkPropers('2026-08-16').href ===
+    'propers.html#sunday=Pent12#ordinary=11',
+    'hoje: domingo comum aponta para #sunday=Pent12');
+  assert(/tempus=Quad/.test(F.linkPropers('2026-02-18').href),
+    'hoje: Cinzas leva o tempo da Quaresma para a Propers');
 
   // busca sem acento no catálogo
   ids.catalogSearch.value = 'hostia';

@@ -1,6 +1,8 @@
-// folha-do-dia.js — monta a missa do dia (calendário de 1962) na ordem de
-// canto, a partir dos dados herdados do jgabc (propersdata.js,
+// folha-do-dia.js — traduz a data (calendário de 1962) para a chave do
+// dia e o Kyriale, a partir dos dados herdados do jgabc (propersdata.js,
 // ordinarydata.js, lectiones.js, carregados como globais antes deste).
+// Quem monta e renderiza a missa é a Propers Tool do Chant Tools
+// (propers.html); linkPropers() só aponta para ela já configurada.
 //
 // É o "compilador" que o Liber impresso faz com remissivas: próprio +
 // ordinário (Kyriale) + omissões, já resolvidos. Lógica pura, sem DOM:
@@ -422,8 +424,34 @@
       (nome ? ' — ' + nome : '');
   }
 
+  // Link para a Propers Tool do Chant Tools já configurada para o dia:
+  // é ela quem monta e renderiza a missa (hash #saint=/#sunday=/#mass=,
+  // mais #ordinary= com o Kyriale e #tempus= na estação). Aqui só se
+  // traduz a data para a chave que a ferramenta entende.
+  function linkPropers(dataISO, opcoes) {
+    var folha = montar(dataISO, opcoes);
+    if (!folha.escolhido) return { folha: folha, href: 'propers.html', titulo: null };
+    var chave = folha.escolhido.chave;
+    var d = dados();
+    function estaEm(lista) {
+      return lista.some(function (item) { return item.key === chave; });
+    }
+    var param = folha.escolhido.fonte === 'sanctorum' || estaEm(d.saintKeys) ? 'saint'
+      : estaEm(d.otherKeys) ? 'mass' : 'sunday';
+    var hash = '#' + param + '=' + encodeURIComponent(chave);
+    if (folha.ordinario && folha.ordinario.numero)
+      hash += '#ordinary=' + folha.ordinario.numero;
+    if (folha.tempus) hash += '#tempus=' + folha.tempus;
+    return {
+      folha: folha,
+      href: 'propers.html' + hash,
+      titulo: tituloPortugues(folha.escolhido.titulo, dataISO)
+    };
+  }
+
   var api = {
     montar: montar,
+    linkPropers: linkPropers,
     tituloPortugues: tituloPortugues,
     traduzirTitulo: traduzirTitulo,
     candidatos: candidatos,
