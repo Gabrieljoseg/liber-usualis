@@ -9,9 +9,17 @@
   <link rel="stylesheet" type="text/css" href="style.css" />
   <link rel="stylesheet" type="text/css" href="theme.css" />
   <script src="js/theme.js"></script>
+  <script src="jquery.min.js"></script>
+  <script src="js/Tone.min.js"></script>
+  <script src="js/tones.js"></script>
   <script src="util.js" type="text/javascript"></script>
   <script src="exsurge.min.js"></script>
   <script src="cantos-adicionais.js"></script>
+  <script src="propersdata.js"></script>
+  <script src="ordinarydata.js"></script>
+  <script src="lectiones.js"></script>
+  <script src="neumas.js"></script>
+  <script src="folha-do-dia.js"></script>
   <style>
     body { padding: 8px; }
     .liber-wrap { max-width: 10.3in; margin: auto; }
@@ -44,7 +52,20 @@
     .chant-status { opacity: 0.8; font-style: italic; }
     .sync-box { border: 1px dashed rgba(127,127,127,0.55); border-radius: 6px; padding: 0.8em 1em; margin: 1em 0; }
     .sync-box code { white-space: pre-wrap; word-break: break-all; }
-    @media print { .hide-print, .liber-tools, .parts, .sync-box { display: none !important; } #chant-detail { border: 0; } }
+    .hoje-box { border: 2px solid rgba(127,127,127,0.55); border-radius: 8px; padding: 1em 1.2em; margin: 1em 0; }
+    .hoje-box h2 { font-family: 'Crimson Text', serif; font-variant: small-caps; margin-top: 0; }
+    .hoje-partes { list-style: none; padding-left: 0; }
+    .hoje-partes li { padding: 0.45em 0.4em; border-bottom: 1px solid rgba(127,127,127,0.25); font-size: 1.05em; }
+    .hoje-partes .funcao { font-variant: small-caps; opacity: 0.75; display: inline-block; min-width: 7.5em; }
+    .audio-controls { display: flex; gap: 0.5em; flex-wrap: wrap; align-items: center; margin: 0.6em 0; }
+    .audio-controls .btn { font-size: 1.05em; padding: 0.45em 0.9em; }
+    #neuma-info { border-left: 4px solid rgba(127,127,127,0.6); padding: 0.4em 0.8em; margin: 0.6em 0; display: none; }
+    #chant-score use[source-index] { cursor: pointer; }
+    @media print {
+      .hide-print, .liber-tools, .parts, .sync-box, .audio-controls, #neuma-info { display: none !important; }
+      #chant-detail { border: 0; }
+      .hoje-box { border: 0; }
+    }
   </style>
 </head>
 <body class="sans">
@@ -67,6 +88,23 @@
   </div>
   <div class="liber-stats" id="liber-stats">carregando…</div>
 
+  <section class="hoje-box" id="hoje" aria-label="Folha do dia">
+    <h2>Hoje — a missa do dia</h2>
+    <div class="liber-tools hide-print">
+      <input type="date" id="hojeData" class="form-control" aria-label="Data" />
+      <select id="hojeOrdinario" class="form-control" aria-label="Missa do Kyriale">
+        <option value="">Kyriale: automático pelo dia</option>
+      </select>
+      <select id="hojeCredo" class="form-control" aria-label="Credo">
+        <option value="">Credo: automático</option>
+        <option value="nenhum">Sem Credo</option>
+      </select>
+      <button type="button" id="hojeImprimir" class="btn btn-default">Imprimir folha</button>
+    </div>
+    <div id="hojeConteudo">Montando a folha do dia…</div>
+    <p class="chant-status">Calendário de 1962. Toque numa peça para ver a partitura e ouvir.</p>
+  </section>
+
   <nav class="parts hide-print" aria-label="Partes do Liber">
     <a class="part" href="#gregobase" data-usage="ky"><h3>Kyriale</h3><p>Ordinário da Missa: Kyrie, Gloria, Credo, Sanctus, Agnus Dei…</p></a>
     <a class="part" href="propers.html"><h3>Próprio do Tempo</h3><p>Intróitos, graduais, aleluias, ofertórios e comunhões pelo calendário.</p></a>
@@ -80,6 +118,23 @@
     <h2 id="chant-title"></h2>
     <p class="chant-status" id="chant-status"></p>
     <p id="chant-links"></p>
+    <div class="audio-controls hide-print" id="audioControls">
+      <button type="button" id="btnOuvir" class="btn btn-primary">▶ Ouvir</button>
+      <button type="button" id="btnPausar" class="btn btn-default">Pausar</button>
+      <button type="button" id="btnParar" class="btn btn-default">Parar</button>
+      <button type="button" id="btnNotaInicial" class="btn btn-default">Nota inicial</button>
+      <span>Altura:
+        <button type="button" id="btnTransporMenos" class="btn btn-default" aria-label="Descer um semitom">−</button>
+        <span id="alturaLabel"></span>
+        <button type="button" id="btnTransporMais" class="btn btn-default" aria-label="Subir um semitom">+</button>
+      </span>
+      <span>Partitura:
+        <button type="button" id="btnZoomMenos" class="btn btn-default" aria-label="Diminuir a partitura">A−</button>
+        <button type="button" id="btnZoomMais" class="btn btn-default" aria-label="Aumentar a partitura">A+</button>
+      </span>
+    </div>
+    <div id="neuma-info" aria-live="polite"></div>
+    <p class="chant-status hide-print">Toque num neuma da partitura para saber como se canta.</p>
     <div id="chant-score"></div>
   </section>
 
@@ -105,14 +160,66 @@
   <p class="chant-status" id="gbStatus">Índice ainda não carregado.</p>
   <div id="gbResults"></div>
 
-  <div class="sync-box hide-print">
-    <strong>Sincronizar / atualizar todos os GABC do GregoBase</strong>
+  <details class="sync-box hide-print">
+    <summary><strong>Para o mestre de coro — dados e sincronização</strong></summary>
+    <p><strong>Sincronizar / atualizar todos os GABC do GregoBase</strong></p>
     <p>Baixa os dumps oficiais noturnos (JSON + ZIP com todos os .gabc),
        extrai tudo para <code>data/gregobase/</code> e regenera o índice:</p>
     <p><code>python3 tools/sync-gregobase.py --force</code></p>
     <p id="syncStatus"></p>
-  </div>
+  </details>
 </div>
+<svg class="bg-blur">
+  <defs>
+    <filter id="text-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5 5" result="glow"/>
+      <feFlood flood-color="#337ab7" result="COLOR" />
+      <feComposite in="COLOR" in2="glow" operator="in" result="glow-color" />
+      <feMerge>
+        <feMergeNode in="glow-color"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="note-glow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5 5" result="glow"/>
+      <feFlood flood-color="#337ab7" result="COLOR" />
+      <feComposite in="COLOR" in2="glow" operator="in" result="glow-color" />
+      <feMerge>
+        <feMergeNode in="glow-color"/>
+        <feMergeNode in="glow-color"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="porrectus-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#0061b5"/>
+      <stop offset="150%" stop-color="rgba(0,0,0,0.4)"/>
+    </linearGradient>
+    <linearGradient id="porrectus-right" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="-50%" stop-color="rgba(0,0,0,0.4)"/>
+      <stop offset="100%"   stop-color="#0061b5"/>
+    </linearGradient>
+    <!-- <filter id="porrectus-glow-left" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5 5" result="glow" width="10%" x="-8%"/>
+      <feFlood flood-color="#337ab7" result="COLOR" x="0" y="0" width="50%" height="100%"/>
+      <feComposite in="COLOR" in2="glow" operator="in" result="glow-color" />
+      <feMerge>
+        <feMergeNode in="glow-color"/>
+        <feMergeNode in="glow-color"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="porrectus-glow-right" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5 5" result="glow" width="10%" x="2%"/>
+      <feFlood flood-color="#337ab7" result="COLOR" x="0" y="0" width="50%" height="100%"/>
+      <feComposite in="COLOR" in2="glow" operator="in" result="glow-color" />
+      <feMerge>
+        <feMergeNode in="glow-color"/>
+        <feMergeNode in="glow-color"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter> -->
+  </defs>
+  </svg>
 <script src="liber.js"></script>
 </body>
 </html>

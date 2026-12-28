@@ -19,11 +19,17 @@ class El {
   setAttribute(k, v) { this[k] = v; }
   getAttribute(k) { return this[k]; }
   scrollIntoView() {}
+  querySelectorAll() { return []; }
+  dispatchEvent() {}
 }
 const ids = {};
 ['chant-detail','chant-title','chant-status','chant-links','chant-score',
  'catalogSearch','catalogSection','catalogList','gbSearch','gbUsage','gbLoad',
- 'gbStatus','gbResults','liber-stats','syncStatus'].forEach(id => { ids[id] = new El('div'); });
+ 'gbStatus','gbResults','liber-stats','syncStatus','hojeData','hojeOrdinario',
+ 'hojeCredo','hojeConteudo','hojeImprimir','btnOuvir','btnPausar','btnParar',
+ 'btnNotaInicial','btnTransporMenos','btnTransporMais','btnZoomMenos',
+ 'btnZoomMais','alturaLabel','neuma-info'].forEach(id => { ids[id] = new El('div'); });
+ids.hojeData.value = '2026-12-28';
 
 global.document = {
   getElementById: id => ids[id],
@@ -31,7 +37,7 @@ global.document = {
   createTextNode: t => ({ textContent: t }),
   querySelectorAll: () => [],
 };
-global.window = { addEventListener: () => {} };
+global.window = global; global.addEventListener = () => {}; global.Event = class {};
 global.location = { hash: '#gregobase/1' };
 global.history = { replaceState: () => {} };
 global.Blob = class { constructor(parts) { this.parts = parts; } };
@@ -60,6 +66,11 @@ global.exsurge = {
 
 const vm = require('vm');
 vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'cantos-adicionais.js'), 'utf8'));
+vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'propersdata.js'), 'utf8'));
+vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'ordinarydata.js'), 'utf8'));
+vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'lectiones.js'), 'utf8'));
+vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'neumas.js'), 'utf8'));
+vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'folha-do-dia.js'), 'utf8'));
 vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'liber.js'), 'utf8'));
 
 function assert(cond, msg) {
@@ -67,9 +78,45 @@ function assert(cond, msg) {
   console.log('ok:', msg);
 }
 
+// ---- folha do dia: datas conhecidas ----
+const F = global.FolhaDoDia;
+function partes(folha) { return folha.partes.map(p => p.parte); }
+let folha = F.montar('2026-12-20'); // IV do Advento
+assert(folha.escolhido.chave === 'Adv4', 'folha: 2026-12-20 é IV do Advento');
+assert(folha.gloriaOmitido && !partes(folha).includes('gloria'), 'folha: Advento sem Glória');
+assert(folha.partes.find(p => p.parte === 'introitus').id === 79, 'folha: intróito Rorate caeli');
+assert(folha.ordinario.numero === 17, 'folha: Kyriale XVII no Advento');
+folha = F.montar('2026-12-25'); // Natal, missa do dia
+assert(folha.escolhido.chave === 'Dec25_3', 'folha: Natal padrão é a missa do dia');
+assert(partes(folha).includes('gloria') && partes(folha).includes('credo'), 'folha: Natal com Glória e Credo');
+assert(folha.partes.find(p => p.parte === 'introitus').id === 72, 'folha: intróito Puer natus est');
+folha = F.montar('2026-08-16'); // XII após Pentecostes
+assert(folha.escolhido.chave === 'Pent12', 'folha: 2026-08-16 é XII após Pentecostes');
+assert(folha.ordinario.numero === 11, 'folha: Kyriale XI Orbis factor no domingo comum');
+assert(partes(folha).join(',') ===
+  'asperges,introitus,kyrie,gloria,graduale,alleluia,credo,offertorium,sanctus,agnus,communio,ite',
+  'folha: ordem de canto do domingo: ' + partes(folha).join(','));
+folha = F.montar('2026-02-18'); // Quarta-feira de Cinzas
+assert(partes(folha).includes('tractus') && !partes(folha).includes('alleluia'),
+  'folha: Cinzas com trato e sem aleluia');
+folha = F.montar('2026-12-28'); // Santos Inocentes
+assert(folha.escolhido.chave === 'Dec28' && folha.ordinario.numero === 15,
+  'folha: Inocentes com Kyriale XV');
+assert(F.pascoa(2026) === '2026-04-05', 'folha: Páscoa 2026 em 5 de abril');
+
+// ---- neumas e transposição ----
+const N = global.Neumas;
+assert(N.classificarElemento('fg').tipo === 'podatus', 'neuma: fg é podatus');
+assert(N.classificarElemento('gf').tipo === 'clivis', 'neuma: gf é clivis');
+assert(N.classificarElemento('gfg').tipo === 'porrectus', 'neuma: gfg é porrectus');
+assert(N.classificarElemento('fgf').tipo === 'torculus', 'neuma: fgf é torculus');
+assert(N.classificarElemento('hvGF').tipo === 'climacus', 'neuma: hvGF é climacus');
+assert(N.classificarElemento('gw').tipo === 'quilisma', 'neuma: gw é quilisma');
+assert(N.nomeNota(48) === 'dó4' && N.nomeNota(55) === 'sol4', 'nota: dó4=48, sol4=55');
+
 setTimeout(() => {
   assert(ids.catalogList.children.length === 23, 'catálogo renderiza 23 seções');
-  assert(/20587 cantos do GregoBase/.test(ids['liber-stats'].textContent),
+  assert(/Todos os cantos do GregoBase/.test(ids['liber-stats'].textContent),
     'estatísticas vêm do manifesto: ' + ids['liber-stats'].textContent);
   assert(ids['chant-title'].textContent === 'Laudem Domini',
     'hash #gregobase/1 abre o canto: ' + ids['chant-title'].textContent);

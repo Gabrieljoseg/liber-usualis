@@ -31,15 +31,106 @@
     var marker = gabc.indexOf('%%');
     return marker > -1 ? gabc.slice(marker + 2).trim() : gabc;
   }
+  var currentScore = null;
+  var currentGabc = null;
+  var zoom = 1.25;
+  function pararAudio() {
+    if (window.stopScore) stopScore();
+    detailScore.querySelectorAll('.active').forEach(function (n) {
+      n.classList.remove('active', 'porrectus-left', 'porrectus-right');
+    });
+  }
+  function atualizarAltura() {
+    var label = document.getElementById('alturaLabel');
+    if (!label) return;
+    label.textContent = currentScore && currentScore.defaultStartPitch
+      ? Neumas.nomeNota(currentScore.defaultStartPitch.toInt()) : '';
+  }
   function renderScore(gabc) {
+    pararAudio();
+    currentGabc = gabc;
     var ctxt = makeExsurgeChantContext();
     ctxt.width = Math.max(320, detailScore.clientWidth || 900);
+    if (ctxt.setGlyphScaling) ctxt.setGlyphScaling(zoom / 16);
+    if (ctxt.setFont) ctxt.setFont("'Crimson Text', serif", (19.2 / 0.9) * zoom);
     var mappings = exsurge.Gabc.createMappingsFromSource(ctxt, stripHeader(gabc));
     var score = new exsurge.ChantScore(ctxt, mappings, true);
     score.performLayout(ctxt);
     detailScore.innerHTML = '';
     detailScore.appendChild(score.createSvgNode(ctxt));
+    var anterior = currentScore;
+    currentScore = score;
+    try {
+      var dados = getPlaybackPitchData(score);
+      if (dados.pitches.size) {
+        score.defaultStartPitch = anterior && anterior.playbackStartPitchIsManual
+          ? anterior.defaultStartPitch
+          : calculateDefaultStartPitch(dados.startPitch, dados.lowPitch, dados.highPitch);
+        score.playbackStartPitchIsManual = !!(anterior && anterior.playbackStartPitchIsManual);
+      }
+    } catch (e) { /* sem alturas: áudio indisponível, partitura fica */ }
+    atualizarAltura();
   }
+
+  // ---------- áudio: ouvir, nota inicial, transposição, zoom -------------
+  function ligarControlesAudio() {
+    var ouvir = document.getElementById('btnOuvir');
+    if (!ouvir) return;
+    ouvir.addEventListener('click', function () {
+      if (!currentScore) return;
+      var tocar = function () { playScore(currentScore, currentScore.defaultStartPitch); };
+      if (window.Tone && Tone.start) Tone.start().then(tocar); else tocar();
+    });
+    document.getElementById('btnPausar').addEventListener('click', function () {
+      if (window.playPauseScore) playPauseScore();
+    });
+    document.getElementById('btnParar').addEventListener('click', pararAudio);
+    document.getElementById('btnNotaInicial').addEventListener('click', function () {
+      if (currentScore && currentScore.defaultStartPitch && window.tones)
+        tones.play(currentScore.defaultStartPitch, { length: 900, release: 300 });
+    });
+    function transpor(semitons) {
+      if (!currentScore || !currentScore.defaultStartPitch) return;
+      currentScore.defaultStartPitch =
+        new exsurge.Pitch(currentScore.defaultStartPitch.toInt() + semitons);
+      currentScore.playbackStartPitchIsManual = true;
+      atualizarAltura();
+    }
+    document.getElementById('btnTransporMenos').addEventListener('click', function () { transpor(-1); });
+    document.getElementById('btnTransporMais').addEventListener('click', function () { transpor(1); });
+    document.getElementById('btnZoomMenos').addEventListener('click', function () {
+      zoom = Math.max(0.8, zoom - 0.2); if (currentGabc) renderScore(currentGabc);
+    });
+    document.getElementById('btnZoomMais').addEventListener('click', function () {
+      zoom = Math.min(2.4, zoom + 0.2); if (currentGabc) renderScore(currentGabc);
+    });
+    // Toque num neuma: explica como se canta (docs/gabc-e-neumas.md §7).
+    detailScore.addEventListener('click', function (ev) {
+      var alvo = ev.target.closest ? ev.target.closest('use[source-index],text[source-index]') : null;
+      if (!alvo || !currentGabc) return;
+      var corpo = stripHeader(currentGabc);
+      var idx = Number(alvo.getAttribute('source-index'));
+      var inicio = corpo.lastIndexOf('(', idx);
+      var fim = corpo.indexOf(')', idx);
+      if (inicio < 0 || fim < 0) return;
+      var grupo = corpo.slice(inicio + 1, fim);
+      var classes = Neumas.classificarGrupo(grupo);
+      var sinais = Neumas.sinaisDoGrupo(grupo);
+      var info = document.getElementById('neuma-info');
+      info.style.display = 'block';
+      info.innerHTML = '';
+      classes.forEach(function (c) {
+        var p = el('p', null, '');
+        var b = el('strong', null, c.nome + ' — ');
+        p.appendChild(b);
+        p.appendChild(document.createTextNode(c.como));
+        info.appendChild(p);
+      });
+      if (sinais.length)
+        info.appendChild(el('p', null, 'Sinais aqui: ' + sinais.join('; ') + '.'));
+    });
+  }
+  ligarControlesAudio();
   function addLink(label, href, downloadName) {
     var a = el('a', null, label);
     a.href = href;
@@ -328,8 +419,7 @@
         return;
       }
       document.getElementById('liber-stats').textContent =
-        manifest.chants_with_gabc_file + ' cantos do GregoBase com GABC local · ' +
-        manifest.gabc_files_by_source + ' arquivos .gabc por fonte · ' +
+        'Todos os cantos do GregoBase para buscar, ouvir e cantar · ' +
         catalogTotal + ' cantos no catálogo em português';
       document.getElementById('syncStatus').textContent =
         'Última sincronização: dump de ' + manifest.generated +
@@ -340,6 +430,12 @@
 
   function openFromHash() {
     var hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+    var hoje = hash.match(/^hoje\/(\d{4}-\d{2}-\d{2})$/);
+    if (hoje) {
+      var campo = document.getElementById('hojeData');
+      if (campo && campo.value !== hoje[1]) { campo.value = hoje[1]; campo.dispatchEvent(new Event('change')); }
+      return;
+    }
     var gb = hash.match(/^gregobase\/(\d+)$/);
     if (gb) {
       loadGregoBase().then(function (data) {
@@ -359,6 +455,89 @@
       if (chant) openCatalogChant(section, chant);
     }
   }
+  // ---------- folha do dia -------------------------------------------------
+  var hojeData = document.getElementById('hojeData');
+  var hojeOrdinario = document.getElementById('hojeOrdinario');
+  var hojeCredo = document.getElementById('hojeCredo');
+  var hojeConteudo = document.getElementById('hojeConteudo');
+  (window.massOrdinary || []).slice(0, 18).forEach(function (missa, i) {
+    var option = el('option', null,
+      'Kyriale ' + ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII'][i] +
+      (missa.name ? ' — ' + missa.name : ''));
+    option.value = i + 1;
+    hojeOrdinario.appendChild(option);
+  });
+  ((window.ordinaryAdLib || {}).credo || []).forEach(function (credo) {
+    var option = el('option', null, credo.name);
+    option.value = credo.id;
+    hojeCredo.appendChild(option);
+  });
+  function nomeDoGabc(texto) {
+    var m = /^name:\s*([^;]+);/m.exec(texto || '');
+    return m ? m[1].trim() : null;
+  }
+  function renderHoje() {
+    if (!hojeData.value) return;
+    var opcoes = {};
+    if (hojeOrdinario.value) opcoes.ordinario = Number(hojeOrdinario.value);
+    if (hojeCredo.value) opcoes.credo = hojeCredo.value === 'nenhum' ? 'nenhum' : Number(hojeCredo.value);
+    var folha;
+    try { folha = FolhaDoDia.montar(hojeData.value, opcoes); }
+    catch (e) { hojeConteudo.textContent = 'Não consegui montar este dia.'; return; }
+    history.replaceState(null, '', '#hoje/' + folha.data);
+    hojeConteudo.innerHTML = '';
+    if (!folha.escolhido) {
+      hojeConteudo.appendChild(el('p', null,
+        'Sem missa própria conhecida para esta data nos dados atuais.'));
+    } else {
+      var titulo = el('h3', null, folha.escolhido.titulo);
+      hojeConteudo.appendChild(titulo);
+      hojeConteudo.appendChild(el('p', 'chant-status',
+        folha.camada + ' · Kyriale ' + folha.ordinario.numero +
+        (folha.ordinario.nome ? ' (' + folha.ordinario.nome + ')' : '') +
+        (folha.credo ? ' · ' + folha.credo : ' · sem Credo')));
+      var ul = el('ul', 'hoje-partes');
+      folha.partes.forEach(function (parte) {
+        var li = el('li');
+        li.appendChild(el('span', 'funcao', parte.rotulo));
+        var button = el('button', 'chant', parte.nome || '…');
+        button.type = 'button';
+        button.addEventListener('click', function () {
+          openScore(parte.nome || parte.rotulo,
+            parte.rotulo + ' · ' + folha.escolhido.titulo,
+            'gabc/' + parte.id + '.gabc', parte.id + '.gabc',
+            [['GregoBase #' + parte.id, 'https://gregobase.net/chant/' + parte.id]],
+            parte.id).then(function () { addGregoBaseDownload(parte.id, parte.id + '.gabc'); });
+        });
+        li.appendChild(button);
+        if (parte.rubrica) li.appendChild(badge(parte.rubrica));
+        ul.appendChild(li);
+        if (!parte.nome) {
+          fetch('gabc/' + parte.id + '.gabc')
+            .then(function (r) { return r.ok ? r.text() : fetchGregoBaseGabc(parte.id); })
+            .then(function (texto) {
+              parte.nome = nomeDoGabc(texto) || ('Canto ' + parte.id);
+              button.textContent = parte.nome;
+            })
+            .catch(function () { button.textContent = 'Canto ' + parte.id; });
+        }
+      });
+      hojeConteudo.appendChild(ul);
+    }
+    folha.avisos.forEach(function (aviso) {
+      hojeConteudo.appendChild(el('p', 'chant-status', aviso));
+    });
+  }
+  var hojeISO = new Date();
+  hojeData.value = hojeISO.getFullYear() + '-' +
+    String(hojeISO.getMonth() + 1).padStart(2, '0') + '-' +
+    String(hojeISO.getDate()).padStart(2, '0');
+  [hojeData, hojeOrdinario, hojeCredo].forEach(function (campo) {
+    campo.addEventListener('change', renderHoje);
+  });
+  document.getElementById('hojeImprimir').addEventListener('click', function () { window.print(); });
+  renderHoje();
+
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
 })();
