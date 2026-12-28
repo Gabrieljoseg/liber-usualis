@@ -1,0 +1,19 @@
+{
+  "generated": "2026-12-27T02:31:03Z",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://gregobase.net/downloads/",
+  "chants_in_dump": 20994,
+  "chants_with_gabc_file": 20587,
+  "gabc_files_by_source": 24485,
+  "downloads": {
+    "gregobase.json.gz": {
+      "bytes": 6632580,
+      "sha256": "71a111c361abd97776c99ce423139f77649353bbf9abfab5e97eea3af7803868"
+    },
+    "gregobase-gabc-by-source.zip": {
+      "bytes": 17563652,
+      "sha256": "fc32a46491ae83c70750bde338191975978cfac0ae3c6684069c7f897f2ddfc5"
+    }
+  }
+}

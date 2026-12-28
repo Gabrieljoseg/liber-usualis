@@ -27,3 +27,9 @@ gabc/chants-abreges/tools
 
 # The verse importer's list of words to look at on GregoBase.
 **/data/offertory-verses/normalization-audit.json
+
+# GregoBase completo (open data CC0): baixado por tools/sync-gregobase.py.
+# Ficam no git só o índice e o manifesto; os .gabc são reproduzíveis.
+data/gregobase/downloads/
+data/gregobase/by-source/
+data/gregobase/by-id/

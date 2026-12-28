@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Liber Usualis</title>
+  <link rel="icon" href="icon/clear-main.png" type="image/png" />
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" type="text/css" href="style.css" />
+  <link rel="stylesheet" type="text/css" href="theme.css" />
+  <script src="js/theme.js"></script>
+  <script src="util.js" type="text/javascript"></script>
+  <script src="exsurge.min.js"></script>
+  <script src="cantos-adicionais.js"></script>
+  <style>
+    body { padding: 8px; }
+    .liber-wrap { max-width: 10.3in; margin: auto; }
+    .liber-head { text-align: center; margin: 1.2em 0 0.4em; }
+    .liber-head h1 { font-family: 'Crimson Text', serif; font-variant: small-caps; letter-spacing: 0.04em; margin-bottom: 0.1em; }
+    .subtitle, .liber-stats { opacity: 0.75; }
+    .liber-stats { text-align: center; margin-bottom: 1em; font-size: 0.92em; }
+    .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13em, 1fr)); gap: 0.6em; margin: 1em 0 1.6em; }
+    .part { border: 1px solid rgba(127,127,127,0.45); border-radius: 6px; padding: 0.8em 1em; color: inherit; }
+    .part:hover { text-decoration: none; background: rgba(127,127,127,0.10); color: inherit; }
+    .part h3 { font-family: 'Crimson Text', serif; font-variant: small-caps; margin: 0 0 0.25em; }
+    .part p { margin: 0; opacity: 0.8; font-size: 0.92em; }
+    h2.liber-h { font-family: 'Crimson Text', serif; font-variant: small-caps; border-bottom: 1px solid currentColor; padding-bottom: 0.15em; margin-top: 1.6em; }
+    .liber-tools { display: flex; gap: 0.5em; flex-wrap: wrap; margin-bottom: 1em; }
+    .liber-tools input[type="search"] { flex: 1 1 16em; }
+    .liber-tools select { flex: 0 1 16em; }
+    .liber-section h3 { font-family: 'Crimson Text', serif; font-variant: small-caps; margin-top: 1.2em; }
+    .count { font-size: 0.7em; opacity: 0.65; }
+    ul.chants { list-style: none; padding-left: 0; }
+    ul.chants li { padding: 0.28em 0.4em; border-radius: 4px; }
+    ul.chants li:hover { background: rgba(127,127,127,0.12); }
+    button.chant { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    button.chant:hover { text-decoration: underline; }
+    .badge-soft { display: inline-block; margin-left: 0.45em; padding: 0 0.45em; border: 1px solid rgba(127,127,127,0.55); border-radius: 1em; font-size: 0.78em; opacity: 0.8; white-space: nowrap; }
+    #chant-detail { border: 1px solid rgba(127,127,127,0.45); border-radius: 6px; padding: 1em 1.2em; margin: 1em 0; display: none; }
+    #chant-detail.open { display: block; }
+    #chant-detail h2 { font-family: 'Crimson Text', serif; margin-top: 0; }
+    #chant-score { overflow-x: auto; }
+    #chant-score svg { max-width: 100%; height: auto; }
+    .chant-status { opacity: 0.8; font-style: italic; }
+    .sync-box { border: 1px dashed rgba(127,127,127,0.55); border-radius: 6px; padding: 0.8em 1em; margin: 1em 0; }
+    .sync-box code { white-space: pre-wrap; word-break: break-all; }
+    @media print { .hide-print, .liber-tools, .parts, .sync-box { display: none !important; } #chant-detail { border: 0; } }
+  </style>
+</head>
+<body class="sans">
+<div class="liber-wrap">
+  <div class="hide-print" style="width:100%;margin-bottom:5px">
+    <ul class="nav nav-pills" style="display: inline-block;">
+      <li role="presentation" class="active"><a href="liber.html">Liber Usualis</a></li>
+      <li role="presentation"><a href="transcriber.html">GABC Transcription Tool</a></li>
+      <li role="presentation"><a href="psalmtone.html">Psalm Tone Tool</a></li>
+      <li role="presentation"><a href="readings.html">Readings Tool</a></li>
+      <li role="presentation"><a href="propers.html">Propers Tool</a></li>
+      <li role="presentation"><a href="faq.html">(About)</a></li>
+    </ul>
+    <button type="button" class="btn btn-xs btn-default dark-mode-toggle" title="Dark mode: On" aria-label="Dark mode" aria-pressed="true" hidden><span class="glyphicon glyphicon-adjust"></span></button>
+  </div>
+
+  <div class="liber-head">
+    <h1>Liber Usualis</h1>
+    <div class="subtitle">Edição digital interativa, a partir do jgabc (Chant Tools) e de todos os cantos do GregoBase</div>
+  </div>
+  <div class="liber-stats" id="liber-stats">carregando…</div>
+
+  <nav class="parts hide-print" aria-label="Partes do Liber">
+    <a class="part" href="#gregobase" data-usage="ky"><h3>Kyriale</h3><p>Ordinário da Missa: Kyrie, Gloria, Credo, Sanctus, Agnus Dei…</p></a>
+    <a class="part" href="propers.html"><h3>Próprio do Tempo</h3><p>Intróitos, graduais, aleluias, ofertórios e comunhões pelo calendário.</p></a>
+    <a class="part" href="propers.html"><h3>Próprio dos Santos e Comum</h3><p>Festas dos santos, comum e missas votivas.</p></a>
+    <a class="part" href="#catalogo"><h3>Hinos e cantos adicionais</h3><p>Catálogo em português: Santíssimo, Virgem Maria, tempos e apêndice.</p></a>
+    <a class="part" href="psalmtone.html"><h3>Tons de salmo e Ofício</h3><p>Salmodia, Vésperas e Completas com os tons do Liber.</p></a>
+    <a class="part" href="#gregobase"><h3>Todo o GregoBase</h3><p>Buscar, abrir, renderizar e baixar qualquer canto da base completa.</p></a>
+  </nav>
+
+  <section id="chant-detail" aria-live="polite">
+    <h2 id="chant-title"></h2>
+    <p class="chant-status" id="chant-status"></p>
+    <p id="chant-links"></p>
+    <div id="chant-score"></div>
+  </section>
+
+  <h2 class="liber-h" id="catalogo">Hinos e cantos adicionais</h2>
+  <div class="liber-tools hide-print">
+    <input type="search" id="catalogSearch" class="form-control" placeholder="Buscar no catálogo… (ex.: adoro, hostia, rorate)" autocomplete="off" />
+    <select id="catalogSection" class="form-control" aria-label="Seção do catálogo">
+      <option value="">Todas as seções</option>
+    </select>
+  </div>
+  <div id="catalogList"></div>
+
+  <h2 class="liber-h" id="gregobase">Todo o GregoBase</h2>
+  <p>Todos os arquivos GABC do GregoBase, baixados localmente (open data CC0).
+     Busque por incipit, filtre pelo uso litúrgico e abra qualquer canto.</p>
+  <div class="liber-tools hide-print">
+    <input type="search" id="gbSearch" class="form-control" placeholder="Buscar em todos os cantos… (ex.: rorate caeli, salve regina)" autocomplete="off" />
+    <select id="gbUsage" class="form-control" aria-label="Uso litúrgico">
+      <option value="">Todos os usos</option>
+    </select>
+    <button type="button" id="gbLoad" class="btn btn-default">Carregar índice completo</button>
+  </div>
+  <p class="chant-status" id="gbStatus">Índice ainda não carregado.</p>
+  <div id="gbResults"></div>
+
+  <div class="sync-box hide-print">
+    <strong>Sincronizar / atualizar todos os GABC do GregoBase</strong>
+    <p>Baixa os dumps oficiais noturnos (JSON + ZIP com todos os .gabc),
+       extrai tudo para <code>data/gregobase/</code> e regenera o índice:</p>
+    <p><code>python3 tools/sync-gregobase.py --force</code></p>
+    <p id="syncStatus"></p>
+  </div>
+</div>
+<script src="liber.js"></script>
+</body>
+</html>

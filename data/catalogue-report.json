@@ -1,0 +1,2414 @@
+{
+  "accepted": [],
+  "ambiguous": [
+    {
+      "section": "ss-sacramento",
+      "title": "Ave verum (Ambrosiano)",
+      "slug": "ave-verum-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 17009,
+          "incipit": "Ave verum",
+          "usage": "pa",
+          "mode": "6",
+          "version": "Annamitice",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Jesu, decus angelicum (Ss. Nome de Jesus)",
+      "slug": "jesu-decus-angelicum",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 3967,
+          "incipit": "Jesu decus angelicum",
+          "usage": "hy",
+          "mode": "2",
+          "version": "Solesmes 1957",
+          "sources": [
+            "Cantus selecti"
+          ]
+        },
+        {
+          "id": 4261,
+          "incipit": "Jesu decus angelicum",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes 1934",
+          "sources": [
+            "Antiphonale Monasticum"
+          ]
+        },
+        {
+          "id": 11869,
+          "incipit": "Jesu decus angelicum",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes",
+          "sources": [
+            "Liber antiphonarius"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Jesu, Rex admirabilis (Ss. Nome de Jesus)",
+      "slug": "jesu-rex-admirabilis",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 8171,
+          "incipit": "Jesu Rex admirabilis",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Sandhofe",
+          "sources": [
+            "Nocturnale Romanum"
+          ]
+        },
+        {
+          "id": 13364,
+          "incipit": "Jesu Rex admirabilis",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes 1895",
+          "sources": [
+            "Liber Responsorialis"
+          ]
+        },
+        {
+          "id": 17886,
+          "incipit": "Jesu Rex admirabilis",
+          "usage": "ca",
+          "mode": null,
+          "version": "Bach",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "O quam suavis (Ambrosiano)",
+      "slug": "o-quam-suavis-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 2826,
+          "incipit": "O quam suavis",
+          "usage": "an",
+          "mode": "6",
+          "version": "Solesmes 1961",
+          "sources": [
+            "The Liber Usualis",
+            "Liber antiphonarius"
+          ]
+        },
+        {
+          "id": 5027,
+          "incipit": "O quam suavis",
+          "usage": "an",
+          "mode": "6",
+          "version": "Dominican",
+          "sources": [
+            "Antiphonarium O.P. (Gillet)"
+          ]
+        },
+        {
+          "id": 15554,
+          "incipit": "O quam suavis",
+          "usage": "an",
+          "mode": "6",
+          "version": "Verona",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "O sacrum convivium (Ambrosiano)",
+      "slug": "o-sacrum-convivium-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 2299,
+          "incipit": "O sacrum convivium",
+          "usage": "an",
+          "mode": "5",
+          "version": "Solesmes 1961",
+          "sources": [
+            "The Liber Usualis",
+            "Liber antiphonarius"
+          ]
+        },
+        {
+          "id": 4020,
+          "incipit": "O sacrum convivium",
+          "usage": "an",
+          "mode": "5",
+          "version": "Solesmes 1957",
+          "sources": [
+            "Antiphonale Monasticum",
+            "Cantus selecti"
+          ]
+        },
+        {
+          "id": 7187,
+          "incipit": "O sacrum convivium",
+          "usage": "an",
+          "mode": "5",
+          "version": "Dominican",
+          "sources": [
+            "Antiphonarium O.P. (Gillet)"
+          ]
+        },
+        {
+          "id": 7529,
+          "incipit": "O sacrum convivium",
+          "usage": "an",
+          "mode": "5",
+          "version": "Solesmes 2000s",
+          "sources": [
+            "Antiphonale Romanum II",
+            "Antiphonale monasticum I"
+          ]
+        },
+        {
+          "id": 13329,
+          "incipit": "O sacrum convivium",
+          "usage": "an",
+          "mode": "5",
+          "version": "Solesmes",
+          "sources": [
+            "Liber antiphonarius"
+          ]
+        },
+        {
+          "id": 15533,
+          "incipit": "O sacrum convivium",
+          "usage": "an",
+          "mode": "5",
+          "version": "Verona",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Verbum supernum (Ambrosiano)",
+      "slug": "verbum-supernum-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 12107,
+          "incipit": "Verbum supernum",
+          "usage": "hy",
+          "mode": "8",
+          "version": "Solesmes",
+          "sources": [
+            "Liber antiphonarius"
+          ]
+        },
+        {
+          "id": 14455,
+          "incipit": "Verbum supernum",
+          "usage": "an",
+          "mode": "3",
+          "version": "Verona",
+          "sources": []
+        },
+        {
+          "id": 16234,
+          "incipit": "Verbum supernum",
+          "usage": "an",
+          "mode": "3",
+          "version": "Solesmes 2000s",
+          "sources": [
+            "Antiphonale Romanum II"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "bvm",
+      "title": "Ave Maris Stella (Alter tonus)",
+      "slug": "ave-maris-stella-alter-tonus",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 4594,
+          "incipit": "Ave Maris Stella",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Dominican",
+          "sources": [
+            "Processionarium O.P. (Cormier)"
+          ]
+        },
+        {
+          "id": 8696,
+          "incipit": "Ave Maris Stella",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Polish",
+          "sources": []
+        },
+        {
+          "id": 9733,
+          "incipit": "Ave Maris Stella",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes 1934",
+          "sources": [
+            "Antiphonale Monasticum"
+          ]
+        },
+        {
+          "id": 9820,
+          "incipit": "Ave maris stella",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Cistercian",
+          "sources": [
+            "Hymnarium Cisterciense"
+          ]
+        },
+        {
+          "id": 17026,
+          "incipit": "Ave Maris Stella",
+          "usage": "hy",
+          "mode": null,
+          "version": "des Pèlerinages",
+          "sources": []
+        },
+        {
+          "id": 17927,
+          "incipit": "Ave Maris stella",
+          "usage": "hy",
+          "mode": "1",
+          "version": "cistercian",
+          "sources": [
+            "Hymnarium Cisterciense"
+          ]
+        },
+        {
+          "id": 19331,
+          "incipit": "Ave maris stella",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Annamitice",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "bvm",
+      "title": "Memorare",
+      "slug": "memorare",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 4066,
+          "incipit": "Memorare",
+          "usage": "va",
+          "mode": "4",
+          "version": "Solesmes 1957",
+          "sources": [
+            "Cantus selecti"
+          ]
+        },
+        {
+          "id": 7521,
+          "incipit": "Memorare",
+          "usage": "an",
+          "mode": "1",
+          "version": null,
+          "sources": [
+            "Cantus Mariales"
+          ]
+        },
+        {
+          "id": 13125,
+          "incipit": "Memorare",
+          "usage": "an",
+          "mode": "1",
+          "version": "Solesmes",
+          "sources": [
+            "Cantus Mariales"
+          ]
+        },
+        {
+          "id": 18169,
+          "incipit": "Memorare",
+          "usage": "an",
+          "mode": "1",
+          "version": "Annamitice",
+          "sources": []
+        },
+        {
+          "id": 18804,
+          "incipit": "Memorare",
+          "usage": "an",
+          "mode": "3",
+          "version": "H. Dessain",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "bvm",
+      "title": "Mysterium Ecclesiae",
+      "slug": "mysterium-ecclesiae",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 9819,
+          "incipit": "Mysterium Ecclesiae",
+          "usage": "hy",
+          "mode": "7",
+          "version": "Cistercian",
+          "sources": []
+        },
+        {
+          "id": 18718,
+          "incipit": "Mysterium Ecclesiae",
+          "usage": "hy",
+          "mode": null,
+          "version": "Ambrosian",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "bvm",
+      "title": "Omni die dic Mariae",
+      "slug": "omni-die-dic-mariae",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 17038,
+          "incipit": "Omni die dic Mariæ",
+          "usage": "pa",
+          "mode": "1",
+          "version": "Solesmes",
+          "sources": [
+            "Cantus selecti"
+          ]
+        },
+        {
+          "id": 17174,
+          "incipit": "Omni die dic Mariae",
+          "usage": "ca",
+          "mode": null,
+          "version": "Annamitice",
+          "sources": []
+        },
+        {
+          "id": 19963,
+          "incipit": "Omni die dic Mariae",
+          "usage": "ca",
+          "mode": null,
+          "version": "MEP",
+          "sources": []
+        },
+        {
+          "id": 20857,
+          "incipit": "Omni die dic Mariae",
+          "usage": "pa",
+          "mode": "1",
+          "version": "Annamitice",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "bvm",
+      "title": "Summae Deus clementiae (Tempo da Paixão)",
+      "slug": "summae-deus-clementiae",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 4563,
+          "incipit": "Summae Deus clementiae",
+          "usage": "hy",
+          "mode": "4",
+          "version": "Solesmes",
+          "sources": [
+            "Liber Hymnarius"
+          ]
+        },
+        {
+          "id": 13067,
+          "incipit": "Summae Deus clementiae",
+          "usage": "hy",
+          "mode": "2",
+          "version": "Solesmes",
+          "sources": [
+            "Liber antiphonarius"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "bvm",
+      "title": "Tota Pulchra (Ambrosiano)",
+      "slug": "tota-pulchra-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 14041,
+          "incipit": "Tota pulchra",
+          "usage": "al",
+          "mode": "1",
+          "version": "Palmer & Burgess",
+          "sources": [
+            "The plainchant gradual - Parts III & IV"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "bvm",
+      "title": "Virgo Maria",
+      "slug": "virgo-maria",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 4077,
+          "incipit": "Virgo Maria",
+          "usage": "an",
+          "mode": "7",
+          "version": "Solesmes 1957",
+          "sources": [
+            "Cantus selecti"
+          ]
+        },
+        {
+          "id": 4582,
+          "incipit": "Virgo Maria",
+          "usage": "an",
+          "mode": "7",
+          "version": "Dominican",
+          "sources": [
+            "Antiphonarium O.P. (Gillet)",
+            "Completorium O.P. (Suarez)"
+          ]
+        },
+        {
+          "id": 15428,
+          "incipit": "Virgo María",
+          "usage": "in",
+          "mode": "7",
+          "version": "Simplex",
+          "sources": [
+            "Graduale simplex"
+          ]
+        },
+        {
+          "id": 18442,
+          "incipit": "Virgo Maria",
+          "usage": "an",
+          "mode": "7",
+          "version": "Solesmes 1957",
+          "sources": [
+            "Cantus selecti"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "advent",
+      "title": "Rorate Caeli (Ambrosiano)",
+      "slug": "rorate-caeli-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 18206,
+          "incipit": "Rorate caeli",
+          "usage": "va",
+          "mode": "1",
+          "version": "Annamitice",
+          "sources": []
+        },
+        {
+          "id": 19570,
+          "incipit": "Rorate Caeli",
+          "usage": "in",
+          "mode": "1",
+          "version": "English Adaptation",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "lent",
+      "title": "Audi benigne Conditor (Ambrosiano)",
+      "slug": "audi-benigne-conditor-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 1830,
+          "incipit": "Audi benigne Conditor",
+          "usage": "hy",
+          "mode": "2",
+          "version": "Solesmes 1961",
+          "sources": [
+            "The Liber Usualis",
+            "Liber antiphonarius"
+          ]
+        },
+        {
+          "id": 4475,
+          "incipit": "Audi benigne Conditor ",
+          "usage": "hy",
+          "mode": "2",
+          "version": "Solesmes 2000s",
+          "sources": [
+            "Antiphonale Romanum II"
+          ]
+        },
+        {
+          "id": 7905,
+          "incipit": "Audi benigne Conditor",
+          "usage": "hy",
+          "mode": "2",
+          "version": "Cistercian",
+          "sources": [
+            "Hymnarium Cisterciense"
+          ]
+        },
+        {
+          "id": 9732,
+          "incipit": "Audi Benigne Conditor",
+          "usage": "hy",
+          "mode": "2",
+          "version": "Solesmes 1934",
+          "sources": [
+            "Antiphonale Monasticum"
+          ]
+        },
+        {
+          "id": 12643,
+          "incipit": "Audi benigne Conditor",
+          "usage": "hy",
+          "mode": "2",
+          "version": "Solesmes 1960 & 1961",
+          "sources": [
+            "The Liber Usualis",
+            "Liber antiphonarius"
+          ]
+        },
+        {
+          "id": 17531,
+          "incipit": "Audi benigne Conditor",
+          "usage": "hy",
+          "mode": "2",
+          "version": "Annamitice",
+          "sources": []
+        },
+        {
+          "id": 17673,
+          "incipit": "Audi benigne conditor",
+          "usage": "hy",
+          "mode": "2",
+          "version": "Solesmes 1935",
+          "sources": [
+            "Antiphonale Monasticum Solesmense"
+          ]
+        },
+        {
+          "id": 18965,
+          "incipit": "Audi benigne Conditor",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Portugal",
+          "sources": []
+        },
+        {
+          "id": 19727,
+          "incipit": "Audi benigne Conditor",
+          "usage": "hy",
+          "mode": "2",
+          "version": "Hymni antiqui",
+          "sources": [
+            "Antiphonale Romanum"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "passiontide",
+      "title": "Salve Crux Sancta",
+      "slug": "salve-crux-sancta",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 4823,
+          "incipit": "Salve Crux sancta",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Dominican",
+          "sources": [
+            "Antiphonarium O.P. (Gillet)"
+          ]
+        },
+        {
+          "id": 7630,
+          "incipit": "Salve Crux sancta!",
+          "usage": "va",
+          "mode": null,
+          "version": "Solesmes",
+          "sources": [
+            "Cantus varii romano-seraphici"
+          ]
+        },
+        {
+          "id": 10642,
+          "incipit": "Salve crux sancta",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes",
+          "sources": [
+            "Liber Hymnarius"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "passiontide",
+      "title": "Vexilla Regis (Ambrosiano)",
+      "slug": "vexilla-regis-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 9780,
+          "incipit": "Vexilla Regis",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Cistercian",
+          "sources": [
+            "Hymnarium Cisterciense",
+            "Hymnarium Cisterciense"
+          ]
+        },
+        {
+          "id": 19728,
+          "incipit": "Vexilla Regis",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Hymni antiqui",
+          "sources": [
+            "Antiphonale Romanum"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "eastertide",
+      "title": "Hic est dies (Ambrosiano)",
+      "slug": "hic-est-dies-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 15086,
+          "incipit": "Hic est dies",
+          "usage": "hy",
+          "mode": "3",
+          "version": "Solesmes 1983",
+          "sources": [
+            "Liber Hymnarius"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "eastertide",
+      "title": "Salve festa dies",
+      "slug": "salve-festa-dies",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 8241,
+          "incipit": "Salve festa dies",
+          "usage": "hy",
+          "mode": "4",
+          "version": "Solesmes 1957",
+          "sources": [
+            "Cantus selecti",
+            "Liber antiphonarius"
+          ]
+        },
+        {
+          "id": 8716,
+          "incipit": "Salve festa dies",
+          "usage": "re",
+          "mode": "4",
+          "version": "Sandhofe",
+          "sources": []
+        },
+        {
+          "id": 17723,
+          "incipit": "Salve festa dies",
+          "usage": "ca",
+          "mode": "4",
+          "version": "Annamitice",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "pentecost",
+      "title": "Jam Christus astra",
+      "slug": "jam-christus-astra",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 2721,
+          "incipit": "Jam Christus astra",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes 1961",
+          "sources": [
+            "The Liber Usualis"
+          ]
+        },
+        {
+          "id": 9802,
+          "incipit": "Jam Christus astra",
+          "usage": "hy",
+          "mode": "8",
+          "version": "Cistercian",
+          "sources": [
+            "Hymnarium Cisterciense"
+          ]
+        },
+        {
+          "id": 17819,
+          "incipit": "Jam Christus astra",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes 1961",
+          "sources": [
+            "The Liber Usualis"
+          ]
+        },
+        {
+          "id": 18520,
+          "incipit": "Jam Christus astra",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Monastic",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "pentecost",
+      "title": "Jam Christus astra (Ambrosiano)",
+      "slug": "jam-christus-astra-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 2721,
+          "incipit": "Jam Christus astra",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes 1961",
+          "sources": [
+            "The Liber Usualis"
+          ]
+        },
+        {
+          "id": 9802,
+          "incipit": "Jam Christus astra",
+          "usage": "hy",
+          "mode": "8",
+          "version": "Cistercian",
+          "sources": [
+            "Hymnarium Cisterciense"
+          ]
+        },
+        {
+          "id": 17819,
+          "incipit": "Jam Christus astra",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes 1961",
+          "sources": [
+            "The Liber Usualis"
+          ]
+        },
+        {
+          "id": 18520,
+          "incipit": "Jam Christus astra",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Monastic",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "transfiguration",
+      "title": "Quicumque Christum quaeritis",
+      "slug": "quicumque-christum-quaeritis",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 8427,
+          "incipit": "Quicumque Christum quaeritis",
+          "usage": "hy",
+          "mode": "3",
+          "version": "Solesmes 1983",
+          "sources": [
+            "Liber Hymnarius"
+          ]
+        },
+        {
+          "id": 11934,
+          "incipit": "Quicumque Christum quaeritis",
+          "usage": "hy",
+          "mode": "4",
+          "version": "Solesmes",
+          "sources": [
+            "Liber antiphonarius"
+          ]
+        },
+        {
+          "id": 17424,
+          "incipit": "Quicumque Christum quaeritis",
+          "usage": "hy",
+          "mode": "4",
+          "version": "Sandhofe",
+          "sources": [
+            "Nocturnale Romanum"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "christ-king",
+      "title": "Christus vincit (Ambrosiano)",
+      "slug": "christus-vincit-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 3012,
+          "incipit": "Christus vincit",
+          "usage": "va",
+          "mode": null,
+          "version": "Solesmes",
+          "sources": [
+            "Chants of the Church"
+          ]
+        },
+        {
+          "id": 18832,
+          "incipit": "Christus vincit",
+          "usage": "va",
+          "mode": "6",
+          "version": "Aloys Kunc",
+          "sources": []
+        },
+        {
+          "id": 19581,
+          "incipit": "Christus vincit",
+          "usage": "va",
+          "mode": null,
+          "version": "Annamitice",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "section": "christ-king",
+      "title": "Te saeculorum Principem (Ambrosiano)",
+      "slug": "te-saeculorum-principem-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 2654,
+          "incipit": "Te saeculorum Principem",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes 1961",
+          "sources": [
+            "The Liber Usualis",
+            "Liber antiphonarius"
+          ]
+        },
+        {
+          "id": 6520,
+          "incipit": "Te saeculorum Principem",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Dominican",
+          "sources": [
+            "Antiphonarium O.P. (Gillet)"
+          ]
+        },
+        {
+          "id": 8648,
+          "incipit": "Te saeculorum Principem",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes 1934",
+          "sources": [
+            "Antiphonale Monasticum"
+          ]
+        },
+        {
+          "id": 11361,
+          "incipit": "Te saeculorum principem",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes",
+          "sources": [
+            "Liber Hymnarius"
+          ]
+        },
+        {
+          "id": 12902,
+          "incipit": "Te saeculorum Principem",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes",
+          "sources": [
+            "Liber antiphonarius"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "holy-family",
+      "title": "O gente felix (Ambrosiano)",
+      "slug": "o-gente-felix-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 4913,
+          "incipit": "O gente felix",
+          "usage": "hy",
+          "mode": "4",
+          "version": "Dominican",
+          "sources": [
+            "Antiphonarium O.P. (Gillet)"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "sundays-throughout-year",
+      "title": "Aeterne rerum Conditor (Ambrosiano)",
+      "slug": "aeterne-rerum-conditor-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 4137,
+          "incipit": "Aeterne rerum Conditor",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes 1934",
+          "sources": [
+            "Antiphonale Monasticum"
+          ]
+        },
+        {
+          "id": 4630,
+          "incipit": "Aeterne rerum conditor",
+          "usage": "hy",
+          "mode": "3",
+          "version": "Solesmes",
+          "sources": [
+            "Liber Hymnarius"
+          ]
+        },
+        {
+          "id": 7877,
+          "incipit": "Aeterne rerum Conditor",
+          "usage": "hy",
+          "mode": "2",
+          "version": "Cistercian",
+          "sources": [
+            "Hymnarium Cisterciense",
+            "Hymnarium Cisterciense"
+          ]
+        },
+        {
+          "id": 13348,
+          "incipit": "Aeterne rerum Conditor",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes",
+          "sources": [
+            "Liber antiphonarius"
+          ]
+        },
+        {
+          "id": 15724,
+          "incipit": "Aeterne rerum conditor",
+          "usage": "hy",
+          "mode": "1",
+          "version": "Solesmes 2000s",
+          "sources": [
+            "Antiphonale Romanum I"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "sundays-throughout-year",
+      "title": "Deus, Creator omnium",
+      "slug": "deus-creator-omnium",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 7367,
+          "incipit": "Deus creator omnium",
+          "usage": "hy",
+          "mode": "4",
+          "version": "Solesmes",
+          "sources": [
+            "Liber Hymnarius"
+          ]
+        },
+        {
+          "id": 7894,
+          "incipit": "Deus Creator omnium",
+          "usage": "hy",
+          "mode": "8",
+          "version": "Cistercian",
+          "sources": [
+            "Hymnarium Cisterciense"
+          ]
+        },
+        {
+          "id": 9287,
+          "incipit": "Deus creator omnium",
+          "usage": "hy",
+          "mode": "8",
+          "version": "Solesmes 2000s",
+          "sources": [
+            "Antiphonale monasticum II"
+          ]
+        },
+        {
+          "id": 19394,
+          "incipit": "Deus creator omnium",
+          "usage": "hy",
+          "mode": "4",
+          "version": "Solesmes (score) / Cistercian (Text)",
+          "sources": [
+            "Hymnarium Cisterciense"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "sundays-throughout-year",
+      "title": "Deus, Creator omnium (Ambrosiano)",
+      "slug": "deus-creator-omnium-ambrosiano",
+      "reason": "variante ambrosiana: não aceitar a melodia comum automaticamente",
+      "candidates": [
+        {
+          "id": 7367,
+          "incipit": "Deus creator omnium",
+          "usage": "hy",
+          "mode": "4",
+          "version": "Solesmes",
+          "sources": [
+            "Liber Hymnarius"
+          ]
+        },
+        {
+          "id": 7894,
+          "incipit": "Deus Creator omnium",
+          "usage": "hy",
+          "mode": "8",
+          "version": "Cistercian",
+          "sources": [
+            "Hymnarium Cisterciense"
+          ]
+        },
+        {
+          "id": 9287,
+          "incipit": "Deus creator omnium",
+          "usage": "hy",
+          "mode": "8",
+          "version": "Solesmes 2000s",
+          "sources": [
+            "Antiphonale monasticum II"
+          ]
+        },
+        {
+          "id": 19394,
+          "incipit": "Deus creator omnium",
+          "usage": "hy",
+          "mode": "4",
+          "version": "Solesmes (score) / Cistercian (Text)",
+          "sources": [
+            "Hymnarium Cisterciense"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "sundays-throughout-year",
+      "title": "Splendor paternae gloriae",
+      "slug": "splendor-paternae-gloriae",
+      "reason": "vários candidatos distintos",
+      "candidates": [
+        {
+          "id": 7879,
+          "incipit": "Splendor Paternae gloriae",
+          "usage": "hy",
+          "mode": "2",
+          "version": "Cistercian",
+          "sources": [
+            "Hymnarium Cisterciense",
+            "Hymnarium Cisterciense"
+          ]
+        },
+        {
+          "id": 8213,
+          "incipit": "Splendor paternae gloriae",
+          "usage": "hy",
+          "mode": "4",
+          "version": "Vatican",
+          "sources": [
+            "Antiphonale Romanum"
+          ]
+        }
+      ]
+    }
+  ],
+  "not_found": [
+    {
+      "section": "ss-sacramento",
+      "title": "Anima Christi ... Miserere (Ambrosiano)",
+      "slug": "anima-christi-miserere-ambrosiano"
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Cor Dulce Jesu (Coração Eucarístico de Jesus)",
+      "slug": "cor-dulce-jesu"
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Ego sum panis (Ambrosiano)",
+      "slug": "ego-sum-panis-ambrosiano",
+      "suggestions": [
+        {
+          "incipit": "Ego sum panis (I)",
+          "ids": [
+            7114
+          ]
+        },
+        {
+          "incipit": "Ego sum panis (II)",
+          "ids": [
+            5274
+          ]
+        },
+        {
+          "incipit": "Ego sum panis. III",
+          "ids": [
+            3345,
+            5447
+          ]
+        }
+      ]
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Homo quidam (Ambrosiano)",
+      "slug": "homo-quidam-ambrosiano"
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "O Mysterium ineffabile",
+      "slug": "o-mysterium-ineffabile"
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Pange Lingua (Ambrosiano - melodia antiquior)",
+      "slug": "pange-lingua-ambrosiano-melodia-antiquior"
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Sancti venite",
+      "slug": "sancti-venite"
+    },
+    {
+      "section": "bvm",
+      "title": "Dum vitam in Ara (Sete Dores - Ambrosiano)",
+      "slug": "dum-vitam-in-ara"
+    },
+    {
+      "section": "bvm",
+      "title": "O quot undis (Tempo da Paixão)",
+      "slug": "o-quot-undis"
+    },
+    {
+      "section": "bvm",
+      "title": "Verbum bonum (Tempo da Epifania)",
+      "slug": "verbum-bonum"
+    },
+    {
+      "section": "advent",
+      "title": "Em clara vox",
+      "slug": "em-clara-vox",
+      "suggestions": [
+        {
+          "incipit": "En clara vox",
+          "ids": [
+            3958,
+            4665,
+            11919
+          ]
+        }
+      ]
+    },
+    {
+      "section": "christmas",
+      "title": "Candor Aeterne",
+      "slug": "candor-aeterne",
+      "suggestions": [
+        {
+          "incipit": "Candor aeternae",
+          "ids": [
+            4246,
+            13356
+          ]
+        }
+      ]
+    },
+    {
+      "section": "christmas",
+      "title": "Ecce nomen Domini",
+      "slug": "ecce-nomen-domini",
+      "suggestions": [
+        {
+          "incipit": "Ecce nomen Domini venit",
+          "ids": [
+            2875,
+            4370,
+            4658,
+            8001,
+            11351,
+            11456
+          ]
+        }
+      ]
+    },
+    {
+      "section": "christmas",
+      "title": "Intende qui regis (Ambrosiano)",
+      "slug": "intende-qui-regis-ambrosiano"
+    },
+    {
+      "section": "epiphany",
+      "title": "Epiphaniam Domino",
+      "slug": "epiphaniam-domino"
+    },
+    {
+      "section": "epiphany",
+      "title": "Herodis insanus furor (Ambrosiano)",
+      "slug": "herodis-insanus-furor-ambrosiano"
+    },
+    {
+      "section": "epiphany",
+      "title": "Illuminans, Altissime (Ambrosiano)",
+      "slug": "illuminans-altissime-ambrosiano",
+      "suggestions": [
+        {
+          "incipit": "Illuminans Altissimus",
+          "ids": [
+            9769
+          ]
+        }
+      ]
+    },
+    {
+      "section": "epiphany",
+      "title": "Magi videntes",
+      "slug": "magi-videntes"
+    },
+    {
+      "section": "epiphany",
+      "title": "Quicumque Christus",
+      "slug": "quicumque-christus",
+      "suggestions": [
+        {
+          "incipit": "Quicumque Christum",
+          "ids": [
+            2309,
+            4609,
+            6903
+          ]
+        },
+        {
+          "incipit": "Quicumque certum",
+          "ids": [
+            6468,
+            19343
+          ]
+        }
+      ]
+    },
+    {
+      "section": "lent",
+      "title": "Ex more docti (Ambrosiano)",
+      "slug": "ex-more-docti-ambrosiano"
+    },
+    {
+      "section": "lent",
+      "title": "Exite Sion",
+      "slug": "exite-sion",
+      "suggestions": [
+        {
+          "incipit": "Ex Sion",
+          "ids": [
+            7444,
+            15706
+          ]
+        }
+      ]
+    },
+    {
+      "section": "lent",
+      "title": "Gloriam sacrae",
+      "slug": "gloriam-sacrae"
+    },
+    {
+      "section": "lent",
+      "title": "Jesu, quadragenariae",
+      "slug": "jesu-quadragenariae",
+      "suggestions": [
+        {
+          "incipit": "Iesu quadragenariae",
+          "ids": [
+            16931
+          ]
+        }
+      ]
+    },
+    {
+      "section": "lent",
+      "title": "Lux alma, Christe (Ambrosiano)",
+      "slug": "lux-alma-christe-ambrosiano"
+    },
+    {
+      "section": "lent",
+      "title": "O sol salutis",
+      "slug": "o-sol-salutis"
+    },
+    {
+      "section": "lent",
+      "title": "Precemur omnes",
+      "slug": "precemur-omnes"
+    },
+    {
+      "section": "lent",
+      "title": "Quaenam lingua tibi",
+      "slug": "quaenam-lingua-tibi"
+    },
+    {
+      "section": "passiontide",
+      "title": "Hymnum canamus (Para a Quinta-feira Santa - Ambrosiano)",
+      "slug": "hymnum-canamus",
+      "suggestions": [
+        {
+          "incipit": "Hymnum dicamus",
+          "ids": [
+            9771,
+            11117,
+            12703
+          ]
+        }
+      ]
+    },
+    {
+      "section": "passiontide",
+      "title": "O Crux benedicta (Ambrosiano)",
+      "slug": "o-crux-benedicta-ambrosiano",
+      "suggestions": [
+        {
+          "incipit": "Crux benedicta",
+          "ids": [
+            5629
+          ]
+        },
+        {
+          "incipit": "O crux benedicta quia",
+          "ids": [
+            5031
+          ]
+        },
+        {
+          "incipit": "O crux benedicta quae",
+          "ids": [
+            1920,
+            6594,
+            8991
+          ]
+        }
+      ]
+    },
+    {
+      "section": "eastertide",
+      "title": "Chorus novus Jerusalem",
+      "slug": "chorus-novus-jerusalem",
+      "suggestions": [
+        {
+          "incipit": "Chorus novae Ierusalem",
+          "ids": [
+            7291,
+            9798
+          ]
+        }
+      ]
+    },
+    {
+      "section": "eastertide",
+      "title": "Laetare, caelum",
+      "slug": "laetare-caelum"
+    },
+    {
+      "section": "eastertide",
+      "title": "O Rex aeterne",
+      "slug": "o-rex-aeterne"
+    },
+    {
+      "section": "ascension",
+      "title": "Optatus orbis gaudio (Ambrosiano)",
+      "slug": "optatus-orbis-gaudio-ambrosiano"
+    },
+    {
+      "section": "trinity",
+      "title": "Imensa et Una",
+      "slug": "imensa-et-una",
+      "suggestions": [
+        {
+          "incipit": "Immensa et una",
+          "ids": [
+            15453
+          ]
+        }
+      ]
+    },
+    {
+      "section": "sacred-heart",
+      "title": "Cor Jesu, caritatis",
+      "slug": "cor-jesu-caritatis",
+      "suggestions": [
+        {
+          "incipit": "Cor Jesu caritatis I",
+          "ids": [
+            3987
+          ]
+        },
+        {
+          "incipit": "Cor Jesu caritatis II",
+          "ids": [
+            3986
+          ]
+        }
+      ]
+    },
+    {
+      "section": "sacred-heart",
+      "title": "Summi Parentis",
+      "slug": "summi-parentis",
+      "suggestions": [
+        {
+          "incipit": "Summi Parentis Unice",
+          "ids": [
+            13257
+          ]
+        },
+        {
+          "incipit": "Summi Parentis Filio",
+          "ids": [
+            3990,
+            7000
+          ]
+        }
+      ]
+    },
+    {
+      "section": "transfiguration",
+      "title": "Plaude, Mater caritatis (Ambrosiano)",
+      "slug": "plaude-mater-caritatis-ambrosiano"
+    },
+    {
+      "section": "christ-king",
+      "title": "Aeterna imago Altissimus",
+      "slug": "aeterna-imago-altissimus",
+      "suggestions": [
+        {
+          "incipit": "Aeterna imago Altissimi",
+          "ids": [
+            9425,
+            16411,
+            20348
+          ]
+        }
+      ]
+    },
+    {
+      "section": "sundays-throughout-year",
+      "title": "Kyrie, Rex Aeterne",
+      "slug": "kyrie-rex-aeterne"
+    },
+    {
+      "section": "sundays-throughout-year",
+      "title": "Quando Deus (Ao fim do ano litúrgico)",
+      "slug": "quando-deus"
+    },
+    {
+      "section": "st-joseph",
+      "title": "Dignum canentes Angeli (Ambrosiano)",
+      "slug": "dignum-canentes-angeli-ambrosiano"
+    },
+    {
+      "section": "st-john-baptist",
+      "title": "Nostrae salutis Nunctio",
+      "slug": "nostrae-salutis-nunctio"
+    },
+    {
+      "section": "all-saints",
+      "title": "Placare Christus servulis",
+      "slug": "placare-christus-servulis",
+      "suggestions": [
+        {
+          "incipit": "Placare Christe servulis",
+          "ids": [
+            2829,
+            16417
+          ]
+        },
+        {
+          "incipit": "Placare Christe servuli",
+          "ids": [
+            18743
+          ]
+        }
+      ]
+    },
+    {
+      "section": "all-saints",
+      "title": "Deo fruentes fulgidae (Ambrosiano)",
+      "slug": "deo-fruentes-fulgidae-ambrosiano"
+    },
+    {
+      "section": "faithful-departed",
+      "title": "Spes, Christe",
+      "slug": "spes-christe",
+      "suggestions": [
+        {
+          "incipit": "Jesu Christe",
+          "ids": [
+            6957
+          ]
+        }
+      ]
+    },
+    {
+      "section": "appendix",
+      "title": "Para a Adoração Solene",
+      "slug": "para-a-adoracao-solene"
+    },
+    {
+      "section": "appendix",
+      "title": "Aquela eterna fonte",
+      "slug": "aquela-eterna-fonte"
+    },
+    {
+      "section": "appendix",
+      "title": "Bendito seja o Santuário",
+      "slug": "bendito-seja-o-santuario"
+    },
+    {
+      "section": "appendix",
+      "title": "Cantemos a Jesus Sacramentado",
+      "slug": "cantemos-a-jesus-sacramentado"
+    },
+    {
+      "section": "appendix",
+      "title": "Deus de amor",
+      "slug": "deus-de-amor"
+    },
+    {
+      "section": "appendix",
+      "title": "Divina Eucaristia",
+      "slug": "divina-eucaristia"
+    },
+    {
+      "section": "appendix",
+      "title": "Eu creio em voz",
+      "slug": "eu-creio-em-voz"
+    },
+    {
+      "section": "appendix",
+      "title": "Eu sou o Pão da Vida",
+      "slug": "eu-sou-o-pao-da-vida"
+    },
+    {
+      "section": "appendix",
+      "title": "Eu Te adoro, Hóstia Divina",
+      "slug": "eu-te-adoro-hostia-divina"
+    },
+    {
+      "section": "appendix",
+      "title": "Glória a Jesus na Hóstia Santa",
+      "slug": "gloria-a-jesus-na-hostia-santa"
+    },
+    {
+      "section": "appendix",
+      "title": "Hóstia Branca",
+      "slug": "hostia-branca"
+    },
+    {
+      "section": "appendix",
+      "title": "Jesus Cristo está realmente",
+      "slug": "jesus-cristo-esta-realmente"
+    },
+    {
+      "section": "appendix",
+      "title": "Jesus no Sacramento",
+      "slug": "jesus-no-sacramento"
+    },
+    {
+      "section": "appendix",
+      "title": "Ó Verdadeiro Corpo do Senhor",
+      "slug": "o-verdadeiro-corpo-do-senhor"
+    },
+    {
+      "section": "appendix",
+      "title": "Oh, Hóstia Santa",
+      "slug": "oh-hostia-santa"
+    },
+    {
+      "section": "appendix",
+      "title": "Pão da Vida Nova",
+      "slug": "pao-da-vida-nova"
+    },
+    {
+      "section": "appendix",
+      "title": "Tu és, Senhor, o Pão do Céu",
+      "slug": "tu-es-senhor-o-pao-do-ceu"
+    },
+    {
+      "section": "appendix",
+      "title": "Viva Cristo na Hóstia Sagrada",
+      "slug": "viva-cristo-na-hostia-sagrada"
+    }
+  ],
+  "already_present": [
+    {
+      "section": "ss-sacramento",
+      "title": "Adoro te devote (Ambrosiano)",
+      "slug": "adoro-te-devote-ambrosiano",
+      "gregobase_id": 3020
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Anima Christi (Ambrosiano)",
+      "slug": "anima-christi-ambrosiano"
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Christe, vivens Hostia",
+      "slug": "christe-vivens-hostia",
+      "gregobase_id": 18628
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Christum Regem",
+      "slug": "christum-regem",
+      "gregobase_id": 17586
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Laetamini unanimi",
+      "slug": "laetamini-unanimi",
+      "gregobase_id": 19332
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "O Panis dulcissime",
+      "slug": "o-panis-dulcissime",
+      "gregobase_id": 3350
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Sacris solemniis (Alter tonus)",
+      "slug": "sacris-solemniis-alter-tonus",
+      "gregobase_id": 2274
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Salve Lux mundi",
+      "slug": "salve-lux-mundi",
+      "gregobase_id": 8111
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Totus formosus",
+      "slug": "totus-formosus",
+      "gregobase_id": 7654
+    },
+    {
+      "section": "bvm",
+      "title": "Ave Maria ... Virgo serena",
+      "slug": "ave-maria-virgo-serena",
+      "gregobase_id": 4627
+    },
+    {
+      "section": "bvm",
+      "title": "Salve Virgo singularis",
+      "slug": "salve-virgo-singularis",
+      "gregobase_id": 4084
+    },
+    {
+      "section": "bvm",
+      "title": "Virgo prudentissima",
+      "slug": "virgo-prudentissima",
+      "gregobase_id": 2183
+    },
+    {
+      "section": "epiphany",
+      "title": "Crudelis Herodes (Alter tonus)",
+      "slug": "crudelis-herodes-alter-tonus",
+      "gregobase_id": 11942
+    },
+    {
+      "section": "lent",
+      "title": "Christe qui lux",
+      "slug": "christe-qui-lux",
+      "gregobase_id": 6927
+    },
+    {
+      "section": "lent",
+      "title": "Miserere et parce",
+      "slug": "miserere-et-parce",
+      "gregobase_id": 18253
+    },
+    {
+      "section": "lent",
+      "title": "O Caput cruentatum",
+      "slug": "o-caput-cruentatum",
+      "gregobase_id": 18337
+    },
+    {
+      "section": "passiontide",
+      "title": "O Crux splendidior",
+      "slug": "o-crux-splendidior",
+      "gregobase_id": 1907
+    },
+    {
+      "section": "eastertide",
+      "title": "Ad regias Agni dapes (Alter tonus)",
+      "slug": "ad-regias-agni-dapes-alter-tonus",
+      "gregobase_id": 2932
+    },
+    {
+      "section": "eastertide",
+      "title": "Ego sum Alpha",
+      "slug": "ego-sum-alpha",
+      "gregobase_id": 3976
+    },
+    {
+      "section": "eastertide",
+      "title": "Exsultemus et laetemur",
+      "slug": "exsultemus-et-laetemur",
+      "gregobase_id": 18749
+    },
+    {
+      "section": "eastertide",
+      "title": "Rex sempiterne coelitum",
+      "slug": "rex-sempiterne-coelitum",
+      "gregobase_id": 8122
+    },
+    {
+      "section": "ascension",
+      "title": "Optatus votis omnium",
+      "slug": "optatus-votis-omnium",
+      "gregobase_id": 19271
+    },
+    {
+      "section": "pentecost",
+      "title": "Beata nobis gaudia",
+      "slug": "beata-nobis-gaudia",
+      "gregobase_id": 2926
+    },
+    {
+      "section": "trinity",
+      "title": "Adesto, Sancta Trinitas",
+      "slug": "adesto-sancta-trinitas",
+      "gregobase_id": 3981
+    },
+    {
+      "section": "trinity",
+      "title": "Te Patrem summum",
+      "slug": "te-patrem-summum",
+      "gregobase_id": 15454
+    },
+    {
+      "section": "sacred-heart",
+      "title": "Lux alma, Jesu",
+      "slug": "lux-alma-jesu",
+      "gregobase_id": 4041
+    },
+    {
+      "section": "sacred-heart",
+      "title": "Festivis resonent",
+      "slug": "festivis-resonent",
+      "gregobase_id": 2839
+    },
+    {
+      "section": "sundays-throughout-year",
+      "title": "Lucis creator optime (Alter tonus)",
+      "slug": "lucis-creator-optime-alter-tonus",
+      "gregobase_id": 2014
+    },
+    {
+      "section": "sundays-throughout-year",
+      "title": "Rerum, Deus, fons",
+      "slug": "rerum-deus-fons",
+      "gregobase_id": 4637
+    },
+    {
+      "section": "precious-blood",
+      "title": "Laudemus Deum nostrum",
+      "slug": "laudemus-deum-nostrum",
+      "gregobase_id": 10451
+    },
+    {
+      "section": "faithful-departed",
+      "title": "Credo quod Redemptor",
+      "slug": "credo-quod-redemptor",
+      "gregobase_id": 3185
+    }
+  ],
+  "href_ids": [
+    {
+      "section": "ss-sacramento",
+      "title": "Accedite ad Dominum",
+      "gregobase_id": 132
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Ad Cenam Agni",
+      "gregobase_id": 761
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Adoremus in aeternum",
+      "gregobase_id": 4010
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Adoro te devote",
+      "gregobase_id": 3020
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Aeterne Rex altissime",
+      "gregobase_id": 2092
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Ave verum",
+      "gregobase_id": 3300
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Ecce Panis Angelorum",
+      "gregobase_id": 3350
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Ego sum panis",
+      "gregobase_id": 56
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Homo quidam",
+      "gregobase_id": 3352
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Jesu, autor clementiae (Ss. Coração de Jesus)",
+      "gregobase_id": 3988
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Jesu, dulcis amor (Tempo da Paixão)",
+      "gregobase_id": 3311
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Jesu, dulcis memoria (Ss. Nome de Jesus)",
+      "gregobase_id": 3968
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Jesu, nostra refectio",
+      "gregobase_id": 1227
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "O quam amabilis",
+      "gregobase_id": 4073
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "O quam suavis",
+      "gregobase_id": 2826
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "O sacrum convivium",
+      "gregobase_id": 2299
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Pange Lingua",
+      "gregobase_id": 1310
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Pange Lingua (Ambrosiano)",
+      "gregobase_id": 2888
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Quotiescumque (Ambrosiano)",
+      "gregobase_id": 577
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Sacris Solemniis",
+      "gregobase_id": 2274
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Salutis humanae Sator",
+      "gregobase_id": 2828
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Ubi caritas",
+      "gregobase_id": 1013
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Unus panis",
+      "gregobase_id": 147
+    },
+    {
+      "section": "ss-sacramento",
+      "title": "Verbum supernum",
+      "gregobase_id": 53
+    },
+    {
+      "section": "bvm",
+      "title": "Ave Maria",
+      "gregobase_id": 1209
+    },
+    {
+      "section": "bvm",
+      "title": "Ave Maris Stella",
+      "gregobase_id": 9733
+    },
+    {
+      "section": "bvm",
+      "title": "Concordi laetitia",
+      "gregobase_id": 3322
+    },
+    {
+      "section": "bvm",
+      "title": "Cum Jubilo",
+      "gregobase_id": 2976
+    },
+    {
+      "section": "bvm",
+      "title": "Flos Carmeli",
+      "gregobase_id": 8418
+    },
+    {
+      "section": "bvm",
+      "title": "O quam amabilis",
+      "gregobase_id": 4073
+    },
+    {
+      "section": "bvm",
+      "title": "Salve Mater",
+      "gregobase_id": 82
+    },
+    {
+      "section": "bvm",
+      "title": "Sub tuum praesidium",
+      "gregobase_id": 2064
+    },
+    {
+      "section": "bvm",
+      "title": "Tota Pulchra",
+      "gregobase_id": 1057
+    },
+    {
+      "section": "advent",
+      "title": "Antiphonae Majores",
+      "gregobase_id": 2596
+    },
+    {
+      "section": "advent",
+      "title": "Conditor alme siderum (Ambrosiano)",
+      "gregobase_id": 7424
+    },
+    {
+      "section": "advent",
+      "title": "Creator alme siderum",
+      "gregobase_id": 2134
+    },
+    {
+      "section": "advent",
+      "title": "Kyrie, salve",
+      "gregobase_id": 2614
+    },
+    {
+      "section": "advent",
+      "title": "Rorate Caeli",
+      "gregobase_id": 79
+    },
+    {
+      "section": "advent",
+      "title": "Veni, Redemptor gentium",
+      "gregobase_id": 3001
+    },
+    {
+      "section": "advent",
+      "title": "Veni, veni Emmanuel",
+      "gregobase_id": 7426
+    },
+    {
+      "section": "advent",
+      "title": "Verbum supernum ... a Patre",
+      "gregobase_id": 53
+    },
+    {
+      "section": "christmas",
+      "title": "A solis ortus",
+      "gregobase_id": 2628
+    },
+    {
+      "section": "christmas",
+      "title": "Christe Redemptor omnium",
+      "gregobase_id": 3001
+    },
+    {
+      "section": "christmas",
+      "title": "Christus natus est",
+      "gregobase_id": 7462
+    },
+    {
+      "section": "christmas",
+      "title": "Jesu Redemptor omnium",
+      "gregobase_id": 3001
+    },
+    {
+      "section": "christmas",
+      "title": "Laetabundus",
+      "gregobase_id": 308
+    },
+    {
+      "section": "christmas",
+      "title": "Puer natus",
+      "gregobase_id": 7462
+    },
+    {
+      "section": "epiphany",
+      "title": "Crudelis Herodes",
+      "gregobase_id": 2129
+    },
+    {
+      "section": "epiphany",
+      "title": "O sola magnarum",
+      "gregobase_id": 2999
+    },
+    {
+      "section": "lent",
+      "title": "Attende Domine",
+      "gregobase_id": 1638
+    },
+    {
+      "section": "lent",
+      "title": "Audi benigne Conditor",
+      "gregobase_id": 1830
+    },
+    {
+      "section": "lent",
+      "title": "Media vita",
+      "gregobase_id": 743
+    },
+    {
+      "section": "lent",
+      "title": "Parce Domine",
+      "gregobase_id": 3038
+    },
+    {
+      "section": "passiontide",
+      "title": "Kyrie",
+      "gregobase_id": 541
+    },
+    {
+      "section": "passiontide",
+      "title": "Vexilla Regis",
+      "gregobase_id": 2120
+    },
+    {
+      "section": "eastertide",
+      "title": "Ad regias Agni dapes",
+      "gregobase_id": 2932
+    },
+    {
+      "section": "eastertide",
+      "title": "Christus resurrexit",
+      "gregobase_id": 1348
+    },
+    {
+      "section": "eastertide",
+      "title": "Lux et origo",
+      "gregobase_id": 1143
+    },
+    {
+      "section": "eastertide",
+      "title": "O filii et filiae",
+      "gregobase_id": 3031
+    },
+    {
+      "section": "pentecost",
+      "title": "Veni, Creator",
+      "gregobase_id": 2923
+    },
+    {
+      "section": "pentecost",
+      "title": "Veni, Sancte Spiritus",
+      "gregobase_id": 68
+    },
+    {
+      "section": "trinity",
+      "title": "Kyrie, fons bonitatis",
+      "gregobase_id": 309
+    },
+    {
+      "section": "sacred-heart",
+      "title": "Auctor beate saeculi",
+      "gregobase_id": 3988
+    },
+    {
+      "section": "sacred-heart",
+      "title": "Cor arca legem",
+      "gregobase_id": 2391
+    },
+    {
+      "section": "sacred-heart",
+      "title": "Em ut superba",
+      "gregobase_id": 2335
+    },
+    {
+      "section": "sacred-heart",
+      "title": "Jesu, autor clementiae",
+      "gregobase_id": 3988
+    },
+    {
+      "section": "sacred-heart",
+      "title": "Salvete Christi vulnera",
+      "gregobase_id": 2294
+    },
+    {
+      "section": "christ-king",
+      "title": "Te saeculorum Principem",
+      "gregobase_id": 2654
+    },
+    {
+      "section": "christ-king",
+      "title": "Vexilla Christus",
+      "gregobase_id": 2588
+    },
+    {
+      "section": "holy-family",
+      "title": "O lux beata caelitum",
+      "gregobase_id": 4044
+    },
+    {
+      "section": "sundays-throughout-year",
+      "title": "Aeterne rerum Conditor",
+      "gregobase_id": 2092
+    },
+    {
+      "section": "sundays-throughout-year",
+      "title": "Lucis creator optime",
+      "gregobase_id": 2432
+    },
+    {
+      "section": "sundays-throughout-year",
+      "title": "Orbis factor",
+      "gregobase_id": 2604
+    },
+    {
+      "section": "precious-blood",
+      "title": "Iste Confessor",
+      "gregobase_id": 108
+    },
+    {
+      "section": "precious-blood",
+      "title": "Te Joseph celebrent",
+      "gregobase_id": 2235
+    },
+    {
+      "section": "st-john-baptist",
+      "title": "Ut queant laxis",
+      "gregobase_id": 2539
+    },
+    {
+      "section": "faithful-departed",
+      "title": "In paradisum",
+      "gregobase_id": 517
+    },
+    {
+      "section": "appendix",
+      "title": "Missa Régia",
+      "gregobase_id": 7995
+    },
+    {
+      "section": "appendix",
+      "title": "O Salutaris Hostia",
+      "gregobase_id": 3341
+    }
+  ],
+  "counts": {
+    "accepted": 0,
+    "ambiguous": 29,
+    "not_found": 63,
+    "already_present": 31,
+    "href_ids": 79
+  },
+  "mapping": {
+    "ss-sacramento/Accedite ad Dominum": 132,
+    "ss-sacramento/Ad Cenam Agni": 761,
+    "ss-sacramento/Adoremus in aeternum": 4010,
+    "ss-sacramento/Adoro te devote": 3020,
+    "ss-sacramento/Adoro te devote (Ambrosiano)": 3020,
+    "ss-sacramento/Aeterne Rex altissime": 2092,
+    "ss-sacramento/Ave verum": 3300,
+    "ss-sacramento/Christe, vivens Hostia": 18628,
+    "ss-sacramento/Christum Regem": 17586,
+    "ss-sacramento/Ecce Panis Angelorum": 3350,
+    "ss-sacramento/Ego sum panis": 56,
+    "ss-sacramento/Homo quidam": 3352,
+    "ss-sacramento/Jesu, autor clementiae (Ss. Coração de Jesus)": 3988,
+    "ss-sacramento/Jesu, dulcis amor (Tempo da Paixão)": 3311,
+    "ss-sacramento/Jesu, dulcis memoria (Ss. Nome de Jesus)": 3968,
+    "ss-sacramento/Jesu, nostra refectio": 1227,
+    "ss-sacramento/Laetamini unanimi": 19332,
+    "ss-sacramento/O Panis dulcissime": 3350,
+    "ss-sacramento/O quam amabilis": 4073,
+    "ss-sacramento/O quam suavis": 2826,
+    "ss-sacramento/O sacrum convivium": 2299,
+    "ss-sacramento/Pange Lingua": 1310,
+    "ss-sacramento/Pange Lingua (Ambrosiano)": 2888,
+    "ss-sacramento/Quotiescumque (Ambrosiano)": 577,
+    "ss-sacramento/Sacris Solemniis": 2274,
+    "ss-sacramento/Sacris solemniis (Alter tonus)": 2274,
+    "ss-sacramento/Salutis humanae Sator": 2828,
+    "ss-sacramento/Salve Lux mundi": 8111,
+    "ss-sacramento/Totus formosus": 7654,
+    "ss-sacramento/Ubi caritas": 1013,
+    "ss-sacramento/Unus panis": 147,
+    "ss-sacramento/Verbum supernum": 53,
+    "bvm/Ave Maria": 1209,
+    "bvm/Ave Maris Stella": 9733,
+    "bvm/Ave Maria ... Virgo serena": 4627,
+    "bvm/Concordi laetitia": 3322,
+    "bvm/Cum Jubilo": 2976,
+    "bvm/Flos Carmeli": 8418,
+    "bvm/O quam amabilis": 4073,
+    "bvm/Salve Mater": 82,
+    "bvm/Salve Virgo singularis": 4084,
+    "bvm/Sub tuum praesidium": 2064,
+    "bvm/Tota Pulchra": 1057,
+    "bvm/Virgo prudentissima": 2183,
+    "advent/Antiphonae Majores": 2596,
+    "advent/Conditor alme siderum (Ambrosiano)": 7424,
+    "advent/Creator alme siderum": 2134,
+    "advent/Kyrie, salve": 2614,
+    "advent/Rorate Caeli": 79,
+    "advent/Veni, Redemptor gentium": 3001,
+    "advent/Veni, veni Emmanuel": 7426,
+    "advent/Verbum supernum ... a Patre": 53,
+    "christmas/A solis ortus": 2628,
+    "christmas/Christe Redemptor omnium": 3001,
+    "christmas/Christus natus est": 7462,
+    "christmas/Jesu Redemptor omnium": 3001,
+    "christmas/Laetabundus": 308,
+    "christmas/Puer natus": 7462,
+    "epiphany/Crudelis Herodes": 2129,
+    "epiphany/Crudelis Herodes (Alter tonus)": 11942,
+    "epiphany/O sola magnarum": 2999,
+    "lent/Attende Domine": 1638,
+    "lent/Audi benigne Conditor": 1830,
+    "lent/Christe qui lux": 6927,
+    "lent/Media vita": 743,
+    "lent/Miserere et parce": 18253,
+    "lent/O Caput cruentatum": 18337,
+    "lent/Parce Domine": 3038,
+    "passiontide/Kyrie": 541,
+    "passiontide/O Crux splendidior": 1907,
+    "passiontide/Vexilla Regis": 2120,
+    "eastertide/Ad regias Agni dapes": 2932,
+    "eastertide/Ad regias Agni dapes (Alter tonus)": 2932,
+    "eastertide/Christus resurrexit": 1348,
+    "eastertide/Ego sum Alpha": 3976,
+    "eastertide/Exsultemus et laetemur": 18749,
+    "eastertide/Lux et origo": 1143,
+    "eastertide/O filii et filiae": 3031,
+    "eastertide/Rex sempiterne coelitum": 8122,
+    "ascension/Optatus votis omnium": 19271,
+    "pentecost/Beata nobis gaudia": 2926,
+    "pentecost/Veni, Creator": 2923,
+    "pentecost/Veni, Sancte Spiritus": 68,
+    "trinity/Adesto, Sancta Trinitas": 3981,
+    "trinity/Kyrie, fons bonitatis": 309,
+    "trinity/Te Patrem summum": 15454,
+    "sacred-heart/Auctor beate saeculi": 3988,
+    "sacred-heart/Cor arca legem": 2391,
+    "sacred-heart/Em ut superba": 2335,
+    "sacred-heart/Jesu, autor clementiae": 3988,
+    "sacred-heart/Lux alma, Jesu": 4041,
+    "sacred-heart/Festivis resonent": 2839,
+    "sacred-heart/Salvete Christi vulnera": 2294,
+    "christ-king/Te saeculorum Principem": 2654,
+    "christ-king/Vexilla Christus": 2588,
+    "holy-family/O lux beata caelitum": 4044,
+    "sundays-throughout-year/Aeterne rerum Conditor": 2092,
+    "sundays-throughout-year/Lucis creator optime": 2432,
+    "sundays-throughout-year/Lucis creator optime (Alter tonus)": 2014,
+    "sundays-throughout-year/Orbis factor": 2604,
+    "sundays-throughout-year/Rerum, Deus, fons": 4637,
+    "precious-blood/Iste Confessor": 108,
+    "precious-blood/Laudemus Deum nostrum": 10451,
+    "precious-blood/Te Joseph celebrent": 2235,
+    "st-john-baptist/Ut queant laxis": 2539,
+    "faithful-departed/Credo quod Redemptor": 3185,
+    "faithful-departed/In paradisum": 517,
+    "appendix/Missa Régia": 7995,
+    "appendix/O Salutaris Hostia": 3341
+  }
+}
