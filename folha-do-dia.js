@@ -372,8 +372,60 @@
     };
   }
 
+
+  // Título do dia em português: data por extenso + nome traduzido quando
+  // é caso comum; senão, data em português + nome original sem o prefixo.
+  var MESES_PT = ['janeiro','fevereiro','março','abril','maio','junho','julho',
+    'agosto','setembro','outubro','novembro','dezembro'];
+  var ROMANOS = { I:1, II:2, III:3, IV:4, V:5, VI:6, VII:7, VIII:8, IX:9, X:10,
+    XI:11, XII:12, XIII:13, XIV:14, XV:15, XVI:16, XVII:17, XVIII:18, XIX:19,
+    XX:20, XXI:21, XXII:22, XXIII:23, XXIV:24 };
+  var FESTAS_PT = {
+    'The Holy Innocents': 'Santos Inocentes',
+    'Christmas': 'Natal', 'Christmas Day': 'Natal',
+    'Christmas Eve': 'Vigília do Natal',
+    'Epiphany': 'Epifania', 'The Epiphany': 'Epifania',
+    'New Year': 'Circuncisão do Senhor', 'Circumcision': 'Circuncisão do Senhor',
+    'Ash Wednesday': 'Quarta-feira de Cinzas',
+    'Palm Sunday': 'Domingo de Ramos',
+    'Easter': 'Domingo de Páscoa', 'Easter Sunday': 'Domingo de Páscoa',
+    'Pentecost': 'Pentecostes', 'Ascension': 'Ascensão do Senhor',
+    'Corpus Christi': 'Corpus Christi',
+    'Christ the King': 'Cristo Rei',
+    'All Saints': 'Todos os Santos', 'All Souls': 'Fiéis Defuntos',
+    'Assumption': 'Assunção de Nossa Senhora',
+    'Immaculate Conception': 'Imaculada Conceição',
+    'Holy Family': 'Sagrada Família',
+    'Septuagesima': 'Septuagésima', 'Sexagesima': 'Sexagésima',
+    'Quinquagesima': 'Quinquagésima'
+  };
+  function traduzirTitulo(titulo) {
+    var t = String(titulo || '').replace(/^[A-Z][a-z]{2} \d{1,2}:\s*/, '').trim();
+    if (FESTAS_PT[t]) return FESTAS_PT[t];
+    var m = /^(\d+)(?:st|nd|rd|th) Sunday (?:after|of) (.+)$/.exec(t) ||
+            /^([IVX]+) Sunday (?:after|of) (.+)$/.exec(t);
+    if (m) {
+      var n = ROMANOS[m[1]] || +m[1];
+      var tempos = { 'Pentecost': 'depois de Pentecostes', 'Epiphany': 'depois da Epifania',
+        'Advent': 'do Advento', 'Lent': 'da Quaresma', 'Easter': 'depois da Páscoa' };
+      if (tempos[m[2]]) return n + 'º domingo ' + tempos[m[2]];
+    }
+    m = /^Sunday (?:after|of) (.+)$/.exec(t);
+    if (m && FESTAS_PT[m[1]]) return 'Domingo depois de ' + FESTAS_PT[m[1]];
+    return t;
+  }
+  function tituloPortugues(titulo, dataISO) {
+    var data = parseISO(dataISO);
+    var nome = traduzirTitulo(titulo);
+    if (!data) return nome;
+    return data.getUTCDate() + ' de ' + MESES_PT[data.getUTCMonth()] +
+      (nome ? ' — ' + nome : '');
+  }
+
   var api = {
     montar: montar,
+    tituloPortugues: tituloPortugues,
+    traduzirTitulo: traduzirTitulo,
     candidatos: candidatos,
     dataDaChave: function (chave, ano) { return iso(dataDaChave(chave, ancoras(ano))); },
     pascoa: function (ano) { return iso(pascoa(ano)); },

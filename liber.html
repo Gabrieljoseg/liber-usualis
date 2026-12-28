@@ -47,24 +47,38 @@
     #chant-detail { border: 1px solid rgba(127,127,127,0.45); border-radius: 6px; padding: 1em 1.2em; margin: 1em 0; display: none; }
     #chant-detail.open { display: block; }
     #chant-detail h2 { font-family: 'Crimson Text', serif; margin-top: 0; }
-    #chant-score { overflow-x: auto; }
-    #chant-score svg { max-width: 100%; height: auto; }
     .chant-status { opacity: 0.8; font-style: italic; }
     .sync-box { border: 1px dashed rgba(127,127,127,0.55); border-radius: 6px; padding: 0.8em 1em; margin: 1em 0; }
     .sync-box code { white-space: pre-wrap; word-break: break-all; }
     .hoje-box { border: 2px solid rgba(127,127,127,0.55); border-radius: 8px; padding: 1em 1.2em; margin: 1em 0; }
     .hoje-box h2 { font-family: 'Crimson Text', serif; font-variant: small-caps; margin-top: 0; }
-    .hoje-partes { list-style: none; padding-left: 0; }
-    .hoje-partes li { padding: 0.45em 0.4em; border-bottom: 1px solid rgba(127,127,127,0.25); font-size: 1.05em; }
-    .hoje-partes .funcao { font-variant: small-caps; opacity: 0.75; display: inline-block; min-width: 7.5em; }
-    .audio-controls { display: flex; gap: 0.5em; flex-wrap: wrap; align-items: center; margin: 0.6em 0; }
-    .audio-controls .btn { font-size: 1.05em; padding: 0.45em 0.9em; }
-    #neuma-info { border-left: 4px solid rgba(127,127,127,0.6); padding: 0.4em 0.8em; margin: 0.6em 0; display: none; }
-    #chant-score use[source-index] { cursor: pointer; }
+    .hoje-titulo { font-family: 'Crimson Text', serif; font-size: 1.7em; margin: 0.2em 0 0.1em; }
+    .indice-folha { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.7em 0 0.2em; }
+    .salto-peca { border: 1px solid rgba(127,127,127,0.55); border-radius: 1em; padding: 0.12em 0.7em; color: inherit; font-variant: small-caps; }
+    .salto-peca:hover { text-decoration: none; background: rgba(127,127,127,0.12); color: inherit; }
+    .peca { border-top: 1px solid rgba(127,127,127,0.35); padding: 0.9em 0 0.4em; margin-top: 0.9em; }
+    .peca-cabecalho { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: baseline; }
+    .peca-funcao { font-family: 'Crimson Text', serif; font-variant: small-caps; font-size: 1.35em; }
+    .peca-nome { font-style: italic; opacity: 0.85; }
+    .peca-links { margin-left: auto; font-size: 0.85em; opacity: 0.8; }
+    .audio-controls { display: flex; gap: 0.4em; flex-wrap: wrap; align-items: center; margin: 0.5em 0 0.2em; }
+    .audio-controls .btn { font-size: 1em; padding: 0.4em 0.75em; }
+    .altura-label { min-width: 3.2em; text-align: center; font-variant: small-caps; }
+    .referencia-canto { text-align: right; font-style: italic; color: var(--rubric-color, #c00); min-height: 1.2em; }
+    .neuma-info { border-left: 4px solid rgba(127,127,127,0.6); padding: 0.3em 0.8em; margin: 0.4em 0; display: none; }
+    .neuma-info p { margin: 0.2em 0; }
+    .chant-score { overflow-x: auto; min-height: 5em; }
+    .chant-score svg { max-width: 100%; height: auto; }
+    .chant-score use[source-index], .chant-score text[source-index] { cursor: pointer; }
     @media print {
-      .hide-print, .liber-tools, .parts, .sync-box, .audio-controls, #neuma-info { display: none !important; }
+      .hide-print, .liber-tools, .parts, .sync-box, .audio-controls, .neuma-info { display: none !important; }
       #chant-detail { border: 0; }
       .hoje-box { border: 0; }
+      .peca { break-inside: avoid; }
+      body.print-folha .liber-head, body.print-folha .liber-stats,
+      body.print-folha #chant-detail, body.print-folha #catalogo,
+      body.print-folha #catalogList, body.print-folha #gregobase,
+      body.print-folha #gbResults, body.print-folha #gbStatus { display: none !important; }
     }
   </style>
 </head>
@@ -102,7 +116,7 @@
       <button type="button" id="hojeImprimir" class="btn btn-default">Imprimir folha</button>
     </div>
     <div id="hojeConteudo">Montando a folha do dia…</div>
-    <p class="chant-status">Calendário de 1962. Toque numa peça para ver a partitura e ouvir.</p>
+    <p class="chant-status">Calendário de 1962. A missa inteira, peça após peça: toque numa nota para ouvi-la.</p>
   </section>
 
   <nav class="parts hide-print" aria-label="Partes do Liber">
@@ -118,24 +132,8 @@
     <h2 id="chant-title"></h2>
     <p class="chant-status" id="chant-status"></p>
     <p id="chant-links"></p>
-    <div class="audio-controls hide-print" id="audioControls">
-      <button type="button" id="btnOuvir" class="btn btn-primary">▶ Ouvir</button>
-      <button type="button" id="btnPausar" class="btn btn-default">Pausar</button>
-      <button type="button" id="btnParar" class="btn btn-default">Parar</button>
-      <button type="button" id="btnNotaInicial" class="btn btn-default">Nota inicial</button>
-      <span>Altura:
-        <button type="button" id="btnTransporMenos" class="btn btn-default" aria-label="Descer um semitom">−</button>
-        <span id="alturaLabel"></span>
-        <button type="button" id="btnTransporMais" class="btn btn-default" aria-label="Subir um semitom">+</button>
-      </span>
-      <span>Partitura:
-        <button type="button" id="btnZoomMenos" class="btn btn-default" aria-label="Diminuir a partitura">A−</button>
-        <button type="button" id="btnZoomMais" class="btn btn-default" aria-label="Aumentar a partitura">A+</button>
-      </span>
-    </div>
-    <div id="neuma-info" aria-live="polite"></div>
-    <p class="chant-status hide-print">Toque num neuma da partitura para saber como se canta.</p>
-    <div id="chant-score"></div>
+    <div id="chant-view"></div>
+    <p class="chant-status hide-print">Toque numa nota da partitura para ouvi-la e saber como se canta.</p>
   </section>
 
   <h2 class="liber-h" id="catalogo">Hinos e cantos adicionais</h2>

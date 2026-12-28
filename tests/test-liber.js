@@ -23,12 +23,10 @@ class El {
   dispatchEvent() {}
 }
 const ids = {};
-['chant-detail','chant-title','chant-status','chant-links','chant-score',
+['chant-detail','chant-title','chant-status','chant-links','chant-view',
  'catalogSearch','catalogSection','catalogList','gbSearch','gbUsage','gbLoad',
  'gbStatus','gbResults','liber-stats','syncStatus','hojeData','hojeOrdinario',
- 'hojeCredo','hojeConteudo','hojeImprimir','btnOuvir','btnPausar','btnParar',
- 'btnNotaInicial','btnTransporMenos','btnTransporMais','btnZoomMenos',
- 'btnZoomMais','alturaLabel','neuma-info'].forEach(id => { ids[id] = new El('div'); });
+ 'hojeCredo','hojeConteudo','hojeImprimir'].forEach(id => { ids[id] = new El('div'); });
 ids.hojeData.value = '2026-12-28';
 
 global.document = {
@@ -37,7 +35,7 @@ global.document = {
   createTextNode: t => ({ textContent: t }),
   querySelectorAll: () => [],
 };
-global.window = global; global.addEventListener = () => {}; global.Event = class {};
+global.window = global; global.addEventListener = () => {}; global.document.body = new El('body'); global.Event = class {};
 global.location = { hash: '#gregobase/1' };
 global.history = { replaceState: () => {} };
 global.Blob = class { constructor(parts) { this.parts = parts; } };
@@ -113,6 +111,12 @@ assert(N.classificarElemento('fgf').tipo === 'torculus', 'neuma: fgf é torculus
 assert(N.classificarElemento('hvGF').tipo === 'climacus', 'neuma: hvGF é climacus');
 assert(N.classificarElemento('gw').tipo === 'quilisma', 'neuma: gw é quilisma');
 assert(N.nomeNota(48) === 'dó4' && N.nomeNota(55) === 'sol4', 'nota: dó4=48, sol4=55');
+assert(N.notaTransposta(50, 48, 55) === 57, 'clique na nota: altura transposta para o coro');
+assert(N.grupoDoIndice('Ex(gf) o(h)re(g)', 4) === 'gf', 'clique na nota: grupo GABC pelo source-index');
+assert(F.tituloPortugues('Dec 28: The Holy Innocents', '2026-12-28') ===
+  '28 de dezembro — Santos Inocentes', 'folha: título do dia em português');
+assert(F.tituloPortugues('12th Sunday after Pentecost', '2026-08-16') ===
+  '16 de agosto — 12º domingo depois de Pentecostes', 'folha: domingo em português');
 
 setTimeout(() => {
   assert(ids.catalogList.children.length === 23, 'catálogo renderiza 23 seções');
@@ -121,6 +125,15 @@ setTimeout(() => {
   assert(ids['chant-title'].textContent === 'Laudem Domini',
     'hash #gregobase/1 abre o canto: ' + ids['chant-title'].textContent);
   assert(rendered, 'partitura renderizou (exsurge stub)');
+  // folha do dia renderizada: seções de peça em sequência, não lista
+  const secoes = ids.hojeConteudo.children.filter(c => c.className === 'peca');
+  assert(secoes.length === 10, 'folha: 10 peças renderizadas em sequência, não lista');
+  assert(secoes.map(c => c.id).join(',') ===
+    'peca-introitus-0,peca-kyrie-1,peca-gloria-2,peca-graduale-3,peca-alleluia-4,' +
+    'peca-offertorium-5,peca-sanctus-6,peca-agnus-7,peca-communio-8,peca-ite-9',
+    'folha: peças na ordem de canto: ' + secoes.map(c => c.id).join(','));
+  assert(ids.hojeConteudo.children[0].textContent ===
+    '28 de dezembro — Santos Inocentes', 'folha: título em português na página');
   const download = ids['chant-links'].children.find(c => c.download);
   assert(download && download.download === '1.gabc', 'botão de download do .gabc presente');
 

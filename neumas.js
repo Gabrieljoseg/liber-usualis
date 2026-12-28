@@ -148,8 +148,26 @@
     return sinais;
   }
 
+  // Altura que a nota soa: altura escrita deslocada pela transposição
+  // escolhida para o coro (nota inicial escolhida - nota inicial escrita).
+  function notaTransposta(alturaEscrita, notaInicialEscrita, notaInicialEscolhida) {
+    return alturaEscrita + (notaInicialEscolhida - notaInicialEscrita);
+  }
+
+  // Grupo GABC (conteúdo entre parênteses) ao qual pertence o índice
+  // source-index de um elemento do SVG renderizado pelo exsurge.
+  function grupoDoIndice(corpo, indice) {
+    var s = String(corpo || '');
+    var inicio = s.lastIndexOf('(', indice);
+    var fim = s.indexOf(')', indice);
+    if (inicio < 0 || fim < 0 || fim < inicio) return null;
+    return s.slice(inicio + 1, fim);
+  }
+
   var api = {
     nomeNota: nomeNota,
+    notaTransposta: notaTransposta,
+    grupoDoIndice: grupoDoIndice,
     classificarElemento: classificarElemento,
     classificarGrupo: classificarGrupo,
     sinaisDoGrupo: sinaisDoGrupo,
