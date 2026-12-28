@@ -52,7 +52,7 @@
   // Download interativo direto do GregoBase (API oficial, CORS liberado).
   // Cantos com vários elementos GABC vêm fatiados (?elem=N): baixa todos
   // e remonta um arquivo só.
-  function downloadFromGregoBase(id, filename) {
+  function fetchGregoBaseGabc(id) {
     var base = 'https://gregobase.net/api/chants/' + id + '/gabc';
     return fetch(base).then(function (r) {
       if (r.ok) return r.text();
@@ -76,7 +76,10 @@
           return head + '\n' + bodies.join('\n\n') + '\n';
         });
       });
-    }).then(function (gabc) {
+    });
+  }
+  function downloadFromGregoBase(id, filename) {
+    return fetchGregoBaseGabc(id).then(function (gabc) {
       var blob = new Blob([gabc], { type: 'text/plain;charset=utf-8' });
       var a = el('a', null, '');
       a.href = URL.createObjectURL(blob);
@@ -97,7 +100,7 @@
   }
 
   // Abre um canto a partir de um caminho .gabc local (ou null).
-  function openScore(title, status, filePath, downloadName, extraLinks) {
+  function openScore(title, status, filePath, downloadName, extraLinks, gregoBaseId) {
     detail.classList.add('open');
     detailTitle.textContent = title;
     detailStatus.textContent = status || '';
@@ -115,9 +118,23 @@
         return true;
       })
       .catch(function () {
-        detailStatus.textContent = (status ? status + ' · ' : '') +
-          'partitura ainda não disponível localmente (' + filePath + ')';
-        return false;
+        // Sem o arquivo local (ex.: site no GitHub Pages, onde os 20 mil
+        // .gabc não estão no repositório), busca o canto na API do GregoBase.
+        if (!gregoBaseId) {
+          detailStatus.textContent = (status ? status + ' · ' : '') +
+            'partitura ainda não disponível localmente (' + filePath + ')';
+          return false;
+        }
+        return fetchGregoBaseGabc(gregoBaseId).then(function (gabc) {
+          renderScore(gabc);
+          var blob = new Blob([gabc], { type: 'text/plain;charset=utf-8' });
+          addLink('Baixar .gabc', URL.createObjectURL(blob), downloadName || 'canto.gabc');
+          return true;
+        }).catch(function () {
+          detailStatus.textContent = (status ? status + ' · ' : '') +
+            'partitura indisponível localmente e no GregoBase';
+          return false;
+        });
       });
   }
 
@@ -152,7 +169,7 @@
     history.replaceState(null, '', '#catalogo/' + section.key + '/' +
       (chant.gabc || normalize(chant.title).replace(/[^a-z0-9]+/g, '-')));
     openScore(chant.title, notes.join(' · '), file,
-      (chant.gabc || 'canto') + '.gabc', links).then(function (ok) {
+      (chant.gabc || 'canto') + '.gabc', links, gid).then(function (ok) {
         if (gid) addGregoBaseDownload(gid, (chant.gabc || gid) + '.gabc');
         if (!ok && gid && chant.gabc) {
           // slug sem arquivo, mas id conhecido: tenta o arquivo canônico
@@ -253,7 +270,7 @@
     });
     history.replaceState(null, '', '#gregobase/' + chant.id);
     openScore(chant.incipit, notes.filter(Boolean).join(' · '), chant.file,
-      chant.id + '.gabc', [['GregoBase #' + chant.id, chant.url]])
+      chant.id + '.gabc', [['GregoBase #' + chant.id, chant.url]], chant.id)
       .then(function () { addGregoBaseDownload(chant.id, chant.id + '.gabc'); });
   }
 
