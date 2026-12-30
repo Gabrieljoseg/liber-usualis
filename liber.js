@@ -45,17 +45,30 @@
       return;
     }
     hojeTitulo.textContent = link.titulo;
-    hojeResumo.textContent = link.folha.camada + ' · Kyriale ' +
-      link.folha.ordinario.numero +
-      (link.folha.ordinario.nome ? ' (' + link.folha.ordinario.nome + ')' : '') +
-      (link.folha.credo ? ' · com Credo' : ' · sem Credo');
+    var resumo = FolhaDoDia.resumoPortugues(link.folha);
+    hojeResumo.textContent = resumo.linha;
+    var avisos = document.getElementById('hojeAvisos');
+    if (avisos) avisos.textContent = resumo.avisos.join(' ');
     history.replaceState(null, '', '#hoje/' + hojeData.value);
   }
-  var hoje = new Date();
-  hojeData.value = hoje.getFullYear() + '-' +
-    String(hoje.getMonth() + 1).padStart(2, '0') + '-' +
-    String(hoje.getDate()).padStart(2, '0');
+  function isoLocal(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') +
+      '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function deslocarDia(n) {
+    var base = hojeData.value ? new Date(hojeData.value + 'T12:00:00') : new Date();
+    base.setDate(base.getDate() + n);
+    hojeData.value = isoLocal(base);
+    atualizarHoje();
+  }
+  hojeData.value = isoLocal(new Date());
   hojeData.addEventListener('change', atualizarHoje);
+  document.getElementById('diaOntem').addEventListener('click', function () { deslocarDia(-1); });
+  document.getElementById('diaAmanha').addEventListener('click', function () { deslocarDia(1); });
+  document.getElementById('diaHoje').addEventListener('click', function () {
+    hojeData.value = isoLocal(new Date());
+    atualizarHoje();
+  });
   atualizarHoje();
 
   // ---------- abrir um canto no Chant Tools --------------------------------

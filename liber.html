@@ -82,6 +82,8 @@
   <div class="hide-print" style="width:100%;margin-bottom:5px">
     <ul class="nav nav-pills" style="display: inline-block;">
       <li role="presentation" class="active"><a href="liber.html">Liber Usualis</a></li>
+      <li role="presentation"><a href="#cantos-do-dia">Cantos do dia</a></li>
+      <li role="presentation"><a href="liber.html#cantos-do-dia">Cantos do dia</a></li>
       <li role="presentation"><a href="transcriber.html">GABC Transcription Tool</a></li>
       <li role="presentation"><a href="psalmtone.html">Psalm Tone Tool</a></li>
       <li role="presentation"><a href="readings.html">Readings Tool</a></li>
@@ -97,14 +99,18 @@
   </div>
   <div class="liber-stats" id="liber-stats">carregando…</div>
 
-  <section class="hoje-box" id="hoje" aria-label="Missa do dia">
-    <h2>Hoje — a missa do dia</h2>
-    <div class="liber-tools hide-print">
+  <section class="hoje-box" id="cantos-do-dia" aria-label="Cantos do dia">
+    <h2>Cantos do dia</h2>
+    <div class="liber-tools hide-print" role="group" aria-label="Escolher o dia">
+      <button type="button" id="diaOntem" class="btn btn-default">← Ontem</button>
+      <button type="button" id="diaHoje" class="btn btn-default">Hoje</button>
+      <button type="button" id="diaAmanha" class="btn btn-default">Amanhã →</button>
       <input type="date" id="hojeData" class="form-control" aria-label="Data" />
     </div>
     <h3 class="hoje-titulo" id="hojeTitulo">…</h3>
     <p id="hojeResumo" class="chant-status"></p>
-    <p><a id="hojeAbrir" class="btn btn-primary btn-lg" href="propers.html">Abrir a missa do dia</a></p>
+    <p id="hojeAvisos" class="chant-status"></p>
+    <p><a id="hojeAbrir" class="btn btn-primary btn-lg" href="propers.html">Abrir os cantos do dia</a></p>
     <p class="chant-status">Calendário de 1962. A missa abre na Propers Tool do Chant Tools,
        já montada peça após peça: toque numa nota para ouvi-la e saber como se canta.</p>
   </section>

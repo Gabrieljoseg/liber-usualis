@@ -26,7 +26,7 @@ const ids = {};
 ['chant-status',
  'catalogSearch','catalogSection','catalogList','gbSearch','gbUsage','gbLoad',
  'gbStatus','gbResults','liber-stats','syncStatus','hojeData','hojeTitulo',
- 'hojeResumo','hojeAbrir'].forEach(id => { ids[id] = new El('div'); });
+ 'hojeResumo','hojeAvisos','hojeAbrir','diaOntem','diaHoje','diaAmanha'].forEach(id => { ids[id] = new El('div'); });
 ids.hojeData.value = '2026-12-28';
 
 global.document = {
@@ -144,6 +144,24 @@ setTimeout(() => {
     'hoje: domingo comum aponta para #sunday=Pent12');
   assert(/tempus=Quad/.test(F.linkPropers('2026-02-18').href),
     'hoje: Cinzas leva o tempo da Quaresma para a Propers');
+  // Cantos do dia: resumo em português com tempo/classe/Glória/Credo
+  const oitava = F.linkPropers('2026-12-30');
+  assert(/VI die infra Octavam/.test(oitava.titulo),
+    'cantos do dia: 30 dez é VI dia na Oitava: ' + oitava.titulo);
+  assert(/Tempo do Natal · II classe · Kyriale 15 .*com Glória · com Credo/
+      .test(F.resumoPortugues(oitava.folha).linha),
+    'cantos do dia: resumo da Oitava: ' + F.resumoPortugues(oitava.folha).linha);
+  const cinzas = F.linkPropers('2026-02-18');
+  assert(/Tempo da Quaresma/.test(F.resumoPortugues(cinzas.folha).linha) &&
+    /sem Glória/.test(F.resumoPortugues(cinzas.folha).linha),
+    'cantos do dia: Cinzas sem Glória: ' + F.resumoPortugues(cinzas.folha).linha);
+  // botões ontem/hoje/amanhã deslocam a data sem perder o contexto
+  ids.diaAmanha.listeners.click();
+  assert(ids.hojeData.value === '2026-12-29' && /29 de dezembro/.test(ids.hojeTitulo.textContent),
+    'cantos do dia: amanhã vai para 29 dez: ' + ids.hojeTitulo.textContent);
+  ids.diaOntem.listeners.click();
+  assert(ids.hojeData.value === '2026-12-28',
+    'cantos do dia: ontem volta para 28 dez');
 
   // busca sem acento no catálogo
   ids.catalogSearch.value = 'hostia';

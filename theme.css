@@ -211,3 +211,7 @@ svg.Exsurge {
 code {
   background-color: transparent;
 }
+/* Semiologia de São Galo (NABC): camada em vermelho de rubrica, como no
+   Graduale Triplex (lá São Galo vai abaixo da pauta; aqui a linha NABC
+   do exsurge vai acima — decisão de UX a confirmar com o Gabriel). */
+svg .nabc { color: var(--rubric-color, #d00); }

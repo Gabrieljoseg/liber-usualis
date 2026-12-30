@@ -487,9 +487,47 @@
     };
   }
 
+  // Resumo do dia em português, só com o que o dado sustenta: tempo
+  // litúrgico, classe (quando conhecida), Kyriale, Glória/Credo e os
+  // avisos de precedência/comemoração já calculados em montar().
+  function tempoPortugues(folha) {
+    var chave = folha.escolhido ? folha.escolhido.chave : '';
+    var data = parseISO(folha.data);
+    if (/^Adv/.test(chave)) return 'Tempo do Advento';
+    if (/^5a[whfs]/.test(chave)) return 'Tempo da Quaresma'; // Cinzas em diante
+    if (/^[765]a/.test(chave)) return 'Tempo da Septuagésima';
+    if (/^Quad/.test(chave) || folha.tempus === 'Quad') return 'Tempo da Quaresma';
+    if (/^Pasc/.test(chave) || folha.tempus === 'Pasch') return 'Tempo Pascal';
+    if (/^Pent/.test(chave)) return 'Tempo depois de Pentecostes';
+    if (/^Dec25|^Dec2[6-9]|^Dec3[01]|^Jan1$|^Nat/.test(chave) ||
+        (data && data.getUTCMonth() === 11 && data.getUTCDate() >= 25) ||
+        (data && data.getUTCMonth() === 0 && data.getUTCDate() <= 5))
+      return 'Tempo do Natal';
+    if (/^Epi/.test(chave) ||
+        (data && data.getUTCMonth() === 0 && data.getUTCDate() >= 6 && data.getUTCDate() <= 13))
+      return 'Tempo da Epifania';
+    return null;
+  }
+  var CLASSES = { 1: 'I classe', 2: 'II classe', 3: 'III classe', 4: 'IV classe' };
+  function resumoPortugues(folha) {
+    if (!folha || !folha.escolhido) return { linha: '', avisos: (folha && folha.avisos) || [] };
+    var pedacos = [folha.camada];
+    var tempo = tempoPortugues(folha);
+    if (tempo) pedacos.push(tempo);
+    if (folha.escolhido.classe && CLASSES[folha.escolhido.classe])
+      pedacos.push(CLASSES[folha.escolhido.classe]);
+    if (folha.ordinario && folha.ordinario.numero)
+      pedacos.push('Kyriale ' + folha.ordinario.numero +
+        (folha.ordinario.nome ? ' (' + folha.ordinario.nome + ')' : ''));
+    pedacos.push(folha.gloriaOmitido ? 'sem Glória' : 'com Glória');
+    pedacos.push(folha.credo ? 'com Credo' : 'sem Credo');
+    return { linha: pedacos.join(' · '), avisos: folha.avisos || [] };
+  }
+
   var api = {
     montar: montar,
     linkPropers: linkPropers,
+    resumoPortugues: resumoPortugues,
     tituloPortugues: tituloPortugues,
     traduzirTitulo: traduzirTitulo,
     candidatos: candidatos,

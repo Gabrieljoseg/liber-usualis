@@ -2863,6 +2863,10 @@ $(function(){
     if(gabcHeader.original) {
       gabc = gabc.slice(gabcHeader.original.length);
     }
+    // Semiologia de São Galo (NABC): preservar nabc-lines para o exsurge
+    // desenhar a camada; sem isto o '|' do NABC vira haste de inclinatum.
+    var nabcMatch = gabcHeader.original && /nabc-lines:\s*(\d+)/.exec(gabcHeader.original);
+    if(nabcMatch) gabc = 'nabc-lines: ' + nabcMatch[1] + ';\n%%\n' + gabc;
     prop.commentary = gabcHeader.officePart=='Kyriale'? null : (gabcHeader.commentary || null);
     prop.gabcHeader = gabcHeader;
     prop.activeExsurge = splicePartGabc(part, gabc);

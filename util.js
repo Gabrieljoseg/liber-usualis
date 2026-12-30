@@ -132,6 +132,12 @@ function makeExsurgeChantContext() {
   ctxt.specialCharText = function(char) { return defaultSpecialCharText(char).toLowerCase(); };
   // Rubric red follows --rubric-color (theme.css); the fallback keeps exported SVGs red.
   ctxt.setRubricColor('var(--rubric-color, #d00)');
+  // Semiologia de São Galo (NABC): glifos gregall (OFL-1.1, ver
+  // fonts/OFL-gregall.txt) quando o bundle está carregado na página.
+  // Sem glifos ou sem NABC no canto, nada muda na renderização.
+  if (typeof exsurgeNabcGregall !== 'undefined' && exsurgeNabcGregall.gregall) {
+    ctxt.nabcFonts = [exsurgeNabcGregall.gregall];
+  }
   return ctxt;
 }
 
