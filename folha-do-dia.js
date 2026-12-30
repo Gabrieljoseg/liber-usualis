@@ -179,6 +179,43 @@
       return { escolhido: forcado || { chave: opcoes.chave, titulo: tituloDe(opcoes.chave).title, fonte: 'manual' },
                avisos: avisos };
     }
+    // Tempo do Natal (1962): 29–31 dez são dias na Oitava (II classe) e
+    // 4–5 jan ferias do Tempo do Natal — a missa é a dos dias na oitava,
+    // Puer natus est nobis (os mesmos cantos da missa do dia de Natal,
+    // Dec25_3, nos dados do Chant Tools); Tomás Becket (29), Silvestre
+    // (31) e Telesforo (5 jan) entram só como comemoração. As ferias da
+    // Epifania (7, 8, 11, 12 jan) repetem a missa da Epifania. Sem isto,
+    // o app abria o próprio do santo comemorado ou repetia o domingo
+    // anterior (Dum medium / Santíssimo Nome), que não é a missa do dia.
+    if (!ehDomingo(data)) {
+      var mes = data.getUTCMonth() + 1, dia = data.getUTCDate();
+      var santoComemorado = cand.sanctorum[0];
+      var avisoComemoracao = santoComemorado
+        ? ['Comemoração de ' + santoComemorado.titulo.replace(/^[A-Z][a-z]{2} \d{1,2}:\s*/, '') +
+           ' (não montada neste esqueleto).'] : [];
+      if (mes === 12 && dia >= 29) {
+        var ordinal = { 29: 'V', 30: 'VI', 31: 'VII' }[dia];
+        return { escolhido: { chave: 'Dec25_3', fonte: 'temporum', classe: 2,
+                              ordinarioForcado: 15,
+                              titulo: ordinal + ' die infra Octavam Nativitatis' },
+                 avisos: ['Dia na Oitava do Natal: missa Puer natus est nobis.']
+                   .concat(avisoComemoracao) };
+      }
+      if (mes === 1 && (dia === 4 || dia === 5)) {
+        return { escolhido: { chave: 'Dec25_3', fonte: 'feria', classe: 4,
+                              ordinarioForcado: 15, semCredo: true,
+                              titulo: 'Feria do Tempo do Natal' },
+                 avisos: ['Feria do Tempo do Natal: missa Puer natus est nobis.']
+                   .concat(avisoComemoracao) };
+      }
+      if (mes === 1 && (dia === 7 || dia === 8 || dia === 11 || dia === 12)) {
+        return { escolhido: { chave: 'Epi', fonte: 'feria', classe: 4,
+                              ordinarioForcado: 15, semCredo: true,
+                              titulo: 'Feria da Epifania' },
+                 avisos: ['Feria da Epifania: repete-se a missa da Epifania, Ecce advenit.']
+                   .concat(avisoComemoracao) };
+      }
+    }
     // Natal: três missas; padrão a do dia, escolha do mestre de coro.
     var natal = cand.temporum.filter(function (c) { return /^Dec25_/.test(c.chave); });
     if (natal.length) {
@@ -306,7 +343,8 @@
     if (!resolverProprium(escolhido.chave, tempus))
       avisos.push('Sem próprio nos dados para ' + escolhido.chave + '; só o ordinário é montado.');
 
-    var numOrdinario = opcoes.ordinario || ordinarioAutomatico(data, escolhido, tempus);
+    var numOrdinario = opcoes.ordinario || escolhido.ordinarioForcado ||
+      ordinarioAutomatico(data, escolhido, tempus);
     var missa = d.massOrdinary[numOrdinario - 1] || {};
     function pecaOrdinario(campo) {
       var p = missa[campo];
@@ -323,7 +361,7 @@
       : temCredo(data, escolhido)
         ? (d.ordinaryAdLib.credo || []).filter(function (c) { return c.id === 749; })[0]
         : null;
-    if (prop.credo === false) credo = null;
+    if (prop.credo === false || escolhido.semCredo) credo = null;
 
     if (ehDomingo(data)) {
       var asp = tempus === 'Pasch'

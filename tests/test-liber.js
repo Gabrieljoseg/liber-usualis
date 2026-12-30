@@ -87,6 +87,31 @@ assert(partes(folha).includes('tractus') && !partes(folha).includes('alleluia'),
 folha = F.montar('2026-12-28'); // Santos Inocentes
 assert(folha.escolhido.chave === 'Dec28' && folha.ordinario.numero === 15,
   'folha: Inocentes com Kyriale XV');
+// 29–31 dez: dias na Oitava (Puer natus), santo só comemoração (1962)
+for (const [data, ord] of [['2026-12-29', 'V'], ['2026-12-30', 'VI'], ['2026-12-31', 'VII']]) {
+  folha = F.montar(data);
+  assert(folha.escolhido.chave === 'Dec25_3' &&
+    folha.escolhido.titulo.startsWith(ord + ' die infra Octavam') &&
+    folha.partes.find(p => p.parte === 'introitus').id === 72 &&
+    folha.ordinario.numero === 15,
+    'folha: ' + data + ' é dia na Oitava, Puer natus: ' + folha.escolhido.titulo);
+}
+assert(/Comemoração de St Thomas Becket/.test(F.montar('2026-12-29').avisos.join(' ')),
+  'folha: 29 dez comemora Tomás Becket, não celebra o próprio dele');
+assert(/Comemoração de St Sylvester/.test(F.montar('2026-12-31').avisos.join(' ')),
+  'folha: 31 dez comemora Silvestre, não celebra o próprio dele');
+// ferias do Tempo do Natal e da Epifania repetem Puer natus / Ecce advenit
+folha = F.montar('2027-01-05');
+assert(folha.escolhido.chave === 'Dec25_3' && !partes(folha).includes('credo') &&
+  /Comemoração de St Telesphorus/.test(folha.avisos.join(' ')),
+  'folha: 5 jan é feria do Natal (Puer natus, sem Credo), Telesforo comemorado');
+folha = F.montar('2027-01-11');
+assert(folha.escolhido.chave === 'Epi' &&
+  folha.partes.find(p => p.parte === 'introitus').id === 403 &&
+  /Comemoração de St Hyginus/.test(folha.avisos.join(' ')),
+  'folha: 11 jan é feria da Epifania (Ecce advenit), Higino comemorado');
+assert(F.linkPropers('2026-12-29').href === 'propers.html#sunday=Dec25_3#ordinary=15',
+  'folha: 29 dez abre na Propers Tool a missa Puer natus');
 assert(F.pascoa(2026) === '2026-04-05', 'folha: Páscoa 2026 em 5 de abril');
 
 // ---- neumas e transposição ----
